@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0a1e38">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#061527">
 <meta name="description" content="מדריך רשתות מפורט בעברית: NAT, LAN, WAN, DHCP, DNS, VLAN, VPN, כתובות IP, Gateway, Port Forwarding, DMZ, IPv4, IPv6, Routing ופתרון תקלות.">
 <link rel="icon" href="data:,">
 <title>מדריך רשתות — NAT, LAN, WAN, DHCP, DNS, VLAN, VPN</title>
@@ -18,7 +20,7 @@
   --red:#b3261e; --red-soft:#fdecea; --code-bg:#0d2138; --code-ink:#d9ecff;
   --hero-bg:#0a1e38; --hero-ink:#ffffff; --hero-muted:#c4dcf5;
   --shadow:0 10px 30px rgba(16,45,84,.10); --radius:18px;
-  --focus:#ff8f00;
+  --focus:#ff8f00; --control-line:#6f92b8; --toolbar-h:176px;
 }
 @media (prefers-color-scheme:dark){
   :root{
@@ -27,10 +29,13 @@
     --teal:#4fd1c0; --teal-soft:#0d2f33; --amber:#ffc95c; --amber-soft:#3a2c08;
     --red:#ff9d97; --red-soft:#3d1714; --code-bg:#050f1e; --code-ink:#d9ecff;
     --hero-bg:#061527; --shadow:0 10px 30px rgba(0,0,0,.35); --focus:#ffb74d;
+    --control-line:#5b7fa6;
   }
 }
+@media(max-width:760px){:root{--toolbar-h:240px}}
+@media(max-width:380px){:root{--toolbar-h:268px}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--toolbar-h) + 12px)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -42,6 +47,7 @@ body{
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
 ::selection{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){::selection{background:#9fd2fb;color:#04182e}}
 a{color:var(--accent-strong);text-underline-offset:.18em}
 a:hover{text-decoration-thickness:.14em}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
@@ -63,6 +69,7 @@ button{cursor:pointer}
 .hero-nodes{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
 .credit{font-size:.9rem;font-weight:600;color:var(--hero-muted);letter-spacing:.02em;margin:0 0 1.2rem}
 .hero h1{font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.15;margin:0 0 .7rem;font-weight:900}
+.hero h1:focus{outline:none}
 .hero h1 .en{color:#6fc3ff}
 .hero .lede{font-size:clamp(1.05rem,2.6vw,1.3rem);color:var(--hero-muted);max-width:46rem;margin:0 0 1.6rem;line-height:1.65}
 .hero-stats{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:0;padding:0}
@@ -79,18 +86,18 @@ button{cursor:pointer}
 .search-box{position:relative;flex:1}
 .search-box svg{position:absolute;inset-inline-start:.85rem;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
 .search-box input{
-  width:100%;min-height:48px;padding:.6rem 2.7rem .6rem 1rem;border:2px solid var(--line);
+  width:100%;min-height:48px;padding:.6rem 2.7rem .6rem 1rem;border:2px solid var(--control-line);
   border-radius:14px;background:var(--surface-2);font-size:1.05rem;
 }
 .search-box input::placeholder{color:var(--muted)}
 .clear-btn{
   min-height:48px;min-width:48px;padding:.5rem 1.1rem;border-radius:14px;font-weight:700;
-  border:2px solid var(--line);background:var(--surface);display:none;
+  border:2px solid var(--control-line);background:var(--surface);display:none;
 }
 .clear-btn.show{display:block}
 .filters{display:flex;flex-wrap:wrap;gap:.45rem}
 .chip{
-  min-height:44px;padding:.4rem 1.05rem;border-radius:999px;border:2px solid var(--line);
+  min-height:44px;padding:.4rem 1.05rem;border-radius:999px;border:2px solid var(--control-line);
   background:var(--surface);font-weight:700;font-size:.98rem;
 }
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -102,7 +109,8 @@ button{cursor:pointer}
 .layout>*{min-width:0}
 @media(min-width:980px){
   .layout{grid-template-columns:270px minmax(0,1fr);align-items:start}
-  .toc{position:sticky;top:150px}
+  .layout.no-toc{grid-template-columns:minmax(0,1fr)}
+  .toc{position:sticky;top:calc(var(--toolbar-h) + 16px)}
 }
 .toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;box-shadow:var(--shadow)}
 .toc h2{font-size:1.1rem;margin:0 0 .7rem}
@@ -117,14 +125,14 @@ button{cursor:pointer}
   flex:none;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);
   color:var(--accent-strong);display:grid;place-items:center;font-size:.85rem;font-weight:800;
 }
-.toc a[hidden]{display:none}
+.toc[hidden],.toc li[hidden]{display:none}
 
 /* ---------- Topic sections ---------- */
 .topics{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem;min-width:0}
 .topics>*{min-width:0}
 .topic{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  padding:1.5rem 1.25rem;box-shadow:var(--shadow);scroll-margin-top:165px;
+  padding:1.5rem 1.25rem;box-shadow:var(--shadow);
   min-width:0;overflow-wrap:break-word;
 }
 @media(min-width:720px){.topic{padding:2rem}}
@@ -179,21 +187,29 @@ caption{text-align:start;font-weight:800;padding-block-end:.5rem}
 th,td{border:1px solid var(--line);padding:.6rem .75rem;text-align:start;vertical-align:top;overflow-wrap:anywhere}
 thead th{background:var(--accent-soft);color:var(--accent-strong)}
 tbody th{background:var(--surface-2)}
+@media(max-width:640px){
+  table{font-size:.92rem}
+  th,td{padding:.5rem .45rem}
+}
 
 /* code blocks */
-.cmd{position:relative;margin-block:1rem;min-width:0;max-width:100%}
+.cmd{position:relative;margin-block:1rem;min-width:0;max-width:100%;direction:ltr}
 .cmd pre{
   margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:14px;
-  padding:1rem 1.1rem;padding-inline-end:6.5rem;direction:ltr;text-align:left;
+  padding:1rem 1.1rem;padding-right:6.5rem;direction:ltr;text-align:left;
   white-space:pre-wrap;overflow-wrap:anywhere;
   font-family:"IBM Plex Mono",Consolas,monospace;font-size:.93rem;line-height:1.7;
 }
 .copy-btn{
-  position:absolute;top:.55rem;inset-inline-end:.55rem;min-height:40px;padding:.3rem .9rem;
+  position:absolute;top:.55rem;right:.55rem;min-height:44px;padding:.3rem .9rem;
   border-radius:10px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);
   color:#fff;font-weight:700;font-size:.9rem;
 }
 .copy-btn:hover{background:rgba(255,255,255,.25)}
+.cmd pre span[dir="rtl"]{unicode-bidi:isolate}
+@media(max-width:640px){
+  .cmd pre{padding-right:5.4rem;font-size:.86rem}
+}
 
 /* checklists */
 .checklist{list-style:none;padding:0!important;display:grid;gap:.5rem}
@@ -210,7 +226,7 @@ tbody th{background:var(--surface-2)}
 .tool h3{margin-block-start:0}
 .tool label{font-weight:700;display:block;margin-block-end:.4rem}
 .tool input,.tool select{
-  width:100%;min-height:48px;padding:.55rem .9rem;border:2px solid var(--line);
+  width:100%;min-height:48px;padding:.55rem .9rem;border:2px solid var(--control-line);
   border-radius:12px;background:var(--surface);font-size:1.02rem;
 }
 .tool input{direction:ltr;text-align:left;font-family:"IBM Plex Mono",Consolas,monospace}
@@ -243,15 +259,20 @@ footer .credit{color:var(--muted)}
 .to-top{
   position:fixed;inset-block-end:calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   inset-inline-end:1rem;z-index:55;min-width:52px;min-height:52px;border-radius:50%;
-  border:2px solid var(--line);background:var(--surface);color:var(--accent-strong);
+  border:2px solid var(--control-line);background:var(--surface);color:var(--accent-strong);
   font-size:1.3rem;font-weight:900;box-shadow:var(--shadow);display:none;
 }
 .to-top.show{display:block}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 @media print{
-  .toolbar,.to-top,#progress,.copy-btn,.toc{display:none!important}
-  body{background:#fff}.topic{box-shadow:none;break-inside:avoid-page}
-  .layout{grid-template-columns:1fr}
+  .toolbar,.to-top,#progress,.copy-btn,.toc,.empty-state,.skip-link{display:none!important}
+  body{background:#fff}
+  .layout{grid-template-columns:1fr;padding-block:1rem}
+  .topic,.topic[hidden]{display:block!important;box-shadow:none;break-inside:auto}
+  .topic h2,.topic h3{break-after:avoid}
+  .key-idea,.warn,.danger,.example,.cmd,table,.flow li{break-inside:avoid}
+  .cmd pre{padding-right:1.1rem}
+  a{color:inherit}
 }
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"></head>
@@ -273,7 +294,7 @@ footer .credit{color:var(--muted)}
   </svg>
   <div class="wrap">
     <p class="credit"><span dir="ltr" lang="en">Created by Liviu Holivia</span></p>
-    <h1>מדריך רשתות <span class="en" dir="ltr" lang="en">Networking Guide</span></h1>
+    <h1 id="page-title" tabindex="-1">מדריך רשתות <span class="en" dir="ltr" lang="en">Networking Guide</span></h1>
     <p class="lede">הסבר מפורט בעברית, בגובה העיניים ועם דוגמאות מהשטח: איך רשת ביתית ועסקית באמת עובדת — מ־LAN ו־WAN, דרך NAT, DHCP ו־DNS, ועד VLAN, VPN ופתרון תקלות צעד אחר צעד.</p>
     <ul class="hero-stats">
       <li><b>14</b> נושאים מפורטים</li>
@@ -290,7 +311,7 @@ footer .credit{color:var(--muted)}
       <div class="search-box">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
         <label class="sr-only" for="search">חיפוש במדריך</label>
-        <input id="search" type="search" placeholder="חפשו נושא: NAT, DNS, פורט, תקלה…" autocomplete="off" aria-describedby="results-line">
+        <input id="search" type="search" placeholder="חפשו נושא: NAT, DNS, פורט, תקלה…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-describedby="results-line">
       </div>
       <button type="button" class="clear-btn" id="clear-search">ניקוי</button>
     </div>
@@ -305,8 +326,8 @@ footer .credit{color:var(--muted)}
   </div>
 </div>
 
-<div class="wrap layout">
-  <nav class="toc" aria-label="תוכן העניינים של המדריך">
+<div class="wrap layout" id="layout">
+  <nav class="toc" id="toc" aria-label="תוכן העניינים של המדריך">
     <h2>תוכן העניינים</h2>
     <ol id="toc-list">
       <li><a href="#lan-wan" data-toc="lan-wan"><span class="num" aria-hidden="true">1</span>LAN ו־WAN</a></li>
@@ -347,11 +368,11 @@ footer .credit{color:var(--muted)}
       <p>בעסקים, WAN יכול להיות גם חיבור בין סניפים: למשל חברה עם משרד בתל אביב ומחסן בחיפה מחברת את שתי הרשתות המקומיות דרך קו WAN ייעודי או דרך VPN מעל האינטרנט, כך שמבחינת העובדים זו רשת אחת גדולה.</p>
       <ol class="flow" aria-label="תרשים זרימה: מהמכשיר בבית אל האינטרנט">
         <li><b>מכשירים בבית</b><span>מחשב, טלפון, טלוויזיה — רשת LAN</span></li>
-        <li class="arrow" aria-hidden="true">←</li>
+        <li class="arrow" role="presentation" aria-hidden="true">←</li>
         <li><b>הנתב</b><span>מחבר LAN ל־WAN, מחלק כתובות, מבצע NAT</span></li>
-        <li class="arrow" aria-hidden="true">←</li>
+        <li class="arrow" role="presentation" aria-hidden="true">←</li>
         <li><b>ספק האינטרנט</b><span>החיבור החוצה — WAN</span></li>
-        <li class="arrow" aria-hidden="true">←</li>
+        <li class="arrow" role="presentation" aria-hidden="true">←</li>
         <li><b>האינטרנט</b><span>אתרים, שירותים, שרתים בעולם</span></li>
       </ol>
       <table>
@@ -413,7 +434,7 @@ footer .credit{color:var(--muted)}
       <h3>בדיקה מהירה מהמחשב</h3>
       <div class="cmd"><pre>ipconfig        (Windows)
 ip addr         (Linux)
-ifconfig        (macOS)</pre><button type="button" class="copy-btn" data-copy="ipconfig">העתקה</button></div>
+ifconfig        (macOS)</pre><button type="button" class="copy-btn" data-copy="ipconfig" title="העתקת הפקודה: ipconfig" aria-label="העתקת הפקודה ipconfig" aria-live="polite">העתקה</button></div>
       <p>בפלט מחפשים את שורת IPv4 Address — זו הכתובת הפרטית של המחשב, ולידה Default Gateway ו־Subnet Mask שנסביר בנושא הבא. בסוף המדריך יש כלי שמזהה מיד אם כתובת היא פרטית, ציבורית או מיוחדת.</p>
     </section>
 
@@ -451,8 +472,8 @@ ifconfig        (macOS)</pre><button type="button" class="copy-btn" data-copy="i
         <p>משרד קטן גדל: היו 200 מכשירים, נוספו טלפוני IP ומצלמות, ופתאום מכשירים חדשים לא מקבלים כתובת. הסיבה: רשת <code>/24</code> עם 254 כתובות התמלאה. הפתרון המקצועי הוא לא רק להרחיב ל־<code>/23</code>, אלא לחלק ל־VLANים נפרדים — מחשבים, טלפונים, מצלמות ואורחים — כמו שנסביר בנושא 10.</p>
       </div>
       <h3>בדיקה מהירה</h3>
-      <div class="cmd"><pre>ping 192.168.1.1     ← בדיקה שה-Gateway עונה
-ping 8.8.8.8         ← בדיקה שהאינטרנט עונה (בלי DNS)</pre><button type="button" class="copy-btn" data-copy="ping 192.168.1.1">העתקה</button></div>
+      <div class="cmd"><pre>ping 192.168.1.1     ← <span dir="rtl">בדיקה שה-Gateway עונה</span>
+ping 8.8.8.8         ← <span dir="rtl">בדיקה שהאינטרנט עונה (בלי DNS)</span></pre><button type="button" class="copy-btn" data-copy="ping 192.168.1.1" title="העתקת הפקודה: ping 192.168.1.1" aria-label="העתקת הפקודה ping 192.168.1.1" aria-live="polite">העתקה</button></div>
       <p>אם ה־Gateway עונה אבל <code>8.8.8.8</code> לא — הבעיה בחיבור החוצה (WAN/ספק). אם שניהם עונים אבל אתרים לא נפתחים בשם — הבעיה ב־DNS. זו שיטת האבחון הבסיסית ביותר, והיא עובדת כמעט תמיד.</p>
     </section>
     <!-- 4 NAT -->
@@ -471,11 +492,11 @@ ping 8.8.8.8         ← בדיקה שהאינטרנט עונה (בלי DNS)</pr
       <p>נניח שהמחשב שלכם, <code>192.168.1.50</code>, נכנס לאתר. הבקשה מגיעה לנתב, והנתב עושה שלושה דברים: מחליף את כתובת המקור הפרטית בכתובת הציבורית שלו, מצמיד מספר פורט ייחודי, ושומר רישום בטבלת NAT: "הבקשה הזו שייכת למחשב 50". כשהאתר מחזיר תשובה לכתובת הציבורית עם אותו פורט, הנתב בודק בטבלה ומעביר את התשובה למחשב הנכון. כל זה קורה אלפי פעמים בשנייה, לכל המכשירים בבית במקביל.</p>
       <ol class="flow" aria-label="תרשים זרימה של NAT">
         <li><b>המחשב בבית</b><span dir="ltr">192.168.1.50:51000</span></li>
-        <li class="arrow" aria-hidden="true">←</li>
+        <li class="arrow" role="presentation" aria-hidden="true">←</li>
         <li><b>הנתב מתרגם</b><span>שומר רישום בטבלת NAT</span></li>
-        <li class="arrow" aria-hidden="true">←</li>
+        <li class="arrow" role="presentation" aria-hidden="true">←</li>
         <li><b>האינטרנט רואה</b><span dir="ltr">84.110.x.x:62001</span></li>
-        <li class="arrow" aria-hidden="true">←</li>
+        <li class="arrow" role="presentation" aria-hidden="true">←</li>
         <li><b>התשובה חוזרת</b><span>הנתב מעביר למחשב הנכון</span></li>
       </ol>
       <p>הגרסה הזו, שבה מכשירים רבים חולקים כתובת אחת בעזרת פורטים, נקראת גם <strong>PAT</strong> או NAT Overload — וזה מה שיש כמעט בכל נתב ביתי. בעולם העסקי פוגשים גם NAT אחד־לאחד: כתובת פרטית קבועה של שרת מתורגמת לכתובת ציבורית קבועה משלה.</p>
@@ -548,9 +569,9 @@ ping 8.8.8.8         ← בדיקה שהאינטרנט עונה (בלי DNS)</pr
       <p>בנתבים ביתיים, "DMZ" הוא משהו אחר לגמרי: הגדרה שמפנה <strong>את כל הפורטים</strong> למכשיר אחד. זה פתרון עצלני לבעיות NAT במשחקים — ומסוכן בהתאם, כי המכשיר חשוף לחלוטין לאינטרנט בלי שום סינון.</p>
       <ol class="flow" aria-label="תרשים אזורים: אינטרנט, DMZ ורשת פנימית">
         <li><b>האינטרנט</b><span>לא אמין — כל אחד יכול לפנות</span></li>
-        <li class="arrow" aria-hidden="true">←</li>
+        <li class="arrow" role="presentation" aria-hidden="true">←</li>
         <li><b>DMZ</b><span>שרת אתר, דואר, שער VPN — חשוף אבל מבודד</span></li>
-        <li class="arrow" aria-hidden="true">←</li>
+        <li class="arrow" role="presentation" aria-hidden="true">←</li>
         <li><b>רשת פנימית</b><span>מחשבים, קבצים, בסיסי נתונים — מוגנת</span></li>
       </ol>
       <h3>מה שמים ב־DMZ?</h3>
@@ -589,11 +610,11 @@ ping 8.8.8.8         ← בדיקה שהאינטרנט עונה (בלי DNS)</pr
       <p>כשמכשיר מתחבר לרשת ואין לו כתובת, מתנהל דיאלוג קצר בן ארבעה שלבים, שזוכרים לפי ראשי התיבות DORA:</p>
       <ol class="flow" aria-label="שלבי תהליך DHCP: Discover, Offer, Request, Acknowledge">
         <li><b>Discover</b><span>המכשיר צועק לרשת: "יש כאן שרת DHCP?"</span></li>
-        <li class="arrow" aria-hidden="true">←</li>
+        <li class="arrow" role="presentation" aria-hidden="true">←</li>
         <li><b>Offer</b><span>השרת מציע כתובת פנויה מהטווח שלו</span></li>
-        <li class="arrow" aria-hidden="true">←</li>
+        <li class="arrow" role="presentation" aria-hidden="true">←</li>
         <li><b>Request</b><span>המכשיר מבקש רשמית את הכתובת שהוצעה</span></li>
-        <li class="arrow" aria-hidden="true">←</li>
+        <li class="arrow" role="presentation" aria-hidden="true">←</li>
         <li><b>Acknowledge</b><span>השרת מאשר ומוסר את כל ההגדרות</span></li>
       </ol>
       <p>הכתובת ניתנת ב"השכרה" (Lease) לזמן מוגבל — בבית בדרך כלל 24 שעות. באמצע התקופה המכשיר מבקש חידוש, ובדרך כלל מקבל את אותה כתובת. מכשיר שנעלם מהרשת לאורך זמן מחזיר את הכתובת למאגר, והיא תינתן למכשיר אחר. זו הסיבה שכתובת פרטית של מחשב יכולה להשתנות מדי פעם.</p>
@@ -608,9 +629,9 @@ ping 8.8.8.8         ← בדיקה שהאינטרנט עונה (בלי DNS)</pr
         <p>נתב שני, נקודת גישה שהוגדרה לא נכון, או שרת שהופעל בטעות — ושני שרתים מחלקים כתובות באותה רשת. מכשירים מקבלים לפעמים כתובת מהשרת הלא נכון, עם Gateway שגוי, והאינטרנט "עובד לסירוגין" בלי דפוס ברור. ברשת אחת צריך להיות שרת DHCP אחד בלבד לכל רשת/VLAN. זו אחת התקלות שהכי מבלבלות, והבדיקה פשוטה: במחשב בעייתי, בודקים מי ה־Gateway והאם הכתובת שייכת לטווח הצפוי.</p>
       </div>
       <h3>פקודות שימושיות</h3>
-      <div class="cmd"><pre>ipconfig /release    ← שחרור הכתובת הנוכחית (Windows)
-ipconfig /renew      ← בקשת כתובת חדשה מהשרת
-ipconfig /all        ← כל הפרטים: שרת DHCP, Lease, DNS</pre><button type="button" class="copy-btn" data-copy="ipconfig /renew">העתקה</button></div>
+      <div class="cmd"><pre>ipconfig /release    ← <span dir="rtl">שחרור הכתובת הנוכחית (Windows)</span>
+ipconfig /renew      ← <span dir="rtl">בקשת כתובת חדשה מהשרת</span>
+ipconfig /all        ← <span dir="rtl">כל הפרטים: שרת DHCP, Lease, DNS</span></pre><button type="button" class="copy-btn" data-copy="ipconfig /renew" title="העתקת הפקודה: ipconfig /renew" aria-label="העתקת הפקודה ipconfig /renew" aria-live="polite">העתקה</button></div>
       <div class="example"><span class="label">מהשטח</span>
         <p>מחשב מציג כתובת <code>169.254.x.x</code> ואין אינטרנט. זו כתובת חירום שהמחשב בחר לעצמו כי שרת ה־DHCP לא ענה. הסיבות לפי שכיחות: כבל מנותק, Wi-Fi לא מחובר באמת, הנתב תקוע, או טווח הכתובות התמלא. מתחילים מהפיזי, עולים למעלה.</p>
       </div>
@@ -657,10 +678,10 @@ ipconfig /all        ← כל הפרטים: שרת DHCP, Lease, DNS</pre><button
       </ul>
       <p>הגדרת שרת DNS ידנית במחשב או בנתב יכולה לפתור בעיות של שרתי ספק איטיים או לא יציבים. בעסקים עם שרת פנימי (למשל Active Directory), חובה להשתמש בשרת ה־DNS הפנימי — אחרת שמות של שרתים פנימיים לא יתורגמו.</p>
       <h3>אבחון תקלות DNS</h3>
-      <div class="cmd"><pre>ping 8.8.8.8          ← אם עונה, האינטרנט תקין
-ping google.com       ← אם זה נכשל והקודם הצליח: בעיית DNS
-nslookup google.com   ← מה שרת ה-DNS מחזיר
-ipconfig /flushdns    ← ניקוי מטמון DNS במחשב</pre><button type="button" class="copy-btn" data-copy="nslookup google.com">העתקה</button></div>
+      <div class="cmd"><pre>ping 8.8.8.8          ← <span dir="rtl">אם עונה, האינטרנט תקין</span>
+ping google.com       ← <span dir="rtl">אם זה נכשל והקודם הצליח: בעיית DNS</span>
+nslookup google.com   ← <span dir="rtl">מה שרת ה-DNS מחזיר</span>
+ipconfig /flushdns    ← <span dir="rtl">ניקוי מטמון DNS במחשב</span></pre><button type="button" class="copy-btn" data-copy="nslookup google.com" title="העתקת הפקודה: nslookup google.com" aria-label="העתקת הפקודה nslookup google.com" aria-live="polite">העתקה</button></div>
       <div class="example"><span class="label">מהשטח</span>
         <p>"הוואטסאפ עובד אבל אתרים לא נפתחים" — סימן קלאסי לבעיית DNS: אפליקציות שכבר מחוברות ממשיכות לעבוד, אבל חיבורים חדשים שצריכים תרגום שם נכשלים. החלפת שרת DNS ל־<code>8.8.8.8</code> היא בדיקה של דקה שמאשרת או שוללת את הכיוון.</p>
       </div>
@@ -700,7 +721,7 @@ ipconfig /flushdns    ← ניקוי מטמון DNS במחשב</pre><button type
       <h3>רואים את הדרך: tracert</h3>
       <p>הפקודה <code>tracert</code> ב־Windows (או <code>traceroute</code> בלינוקס) מציגה כל נתב בדרך ליעד — כל "קפיצה" (Hop) — ואת הזמן שלקח להגיע אליה. זו הדרך לראות איפה בדיוק חיבור נתקע או מתעכב: בבית, אצל הספק, או רחוק בעולם.</p>
       <div class="cmd"><pre>tracert google.com
-route print        ← טבלת הניתוב של המחשב (Windows)</pre><button type="button" class="copy-btn" data-copy="tracert google.com">העתקה</button></div>
+route print        ← <span dir="rtl">טבלת הניתוב של המחשב (Windows)</span></pre><button type="button" class="copy-btn" data-copy="tracert google.com" title="העתקת הפקודה: tracert google.com" aria-label="העתקת הפקודה tracert google.com" aria-live="polite">העתקה</button></div>
       <div class="example"><span class="label">מהשטח</span>
         <p>משרד עם שני קווי אינטרנט ונתב שמאזן ביניהם: חצי מהעובדים התלוננו שאתר הבנק "זורק אותם החוצה" כל כמה דקות. הסיבה: חיבורים יצאו פעם מקו אחד ופעם מהשני, והבנק ראה כתובת ציבורית מתחלפת וניתק את ההפעלה. הפתרון: כלל ניתוב שמקבע תנועה לאתרים רגישים לקו אחד. ניתוב טוב הוא לא רק "להגיע" — אלא להגיע בעקביות.</p>
       </div>
@@ -922,7 +943,7 @@ route print        ← טבלת הניתוב של המחשב (Windows)</pre><but
           <h3>בודק כתובת IP</h3>
           <p>הזינו כתובת IPv4 וגלו מיד אם היא פרטית, ציבורית או מיוחדת.</p>
           <label for="ip-input">כתובת IP לבדיקה</label>
-          <input id="ip-input" type="text" inputmode="decimal" placeholder="192.168.1.50" autocomplete="off" dir="ltr">
+          <input id="ip-input" type="text" inputmode="decimal" placeholder="192.168.1.50" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" dir="ltr">
           <button type="button" class="go" id="ip-check">בדיקת הכתובת</button>
           <div class="tool-output" id="ip-output" role="status" aria-live="polite"></div>
         </div>
@@ -967,13 +988,13 @@ route print        ← טבלת הניתוב של המחשב (Windows)</pre><but
       </table>
 
       <h3>פקודות בדיקה — גיליון מהיר</h3>
-      <div class="cmd"><pre>ipconfig /all          פרטי חיבור מלאים (Windows)
-ping 192.168.1.1       בדיקת Gateway
-ping 8.8.8.8           בדיקת אינטרנט בלי DNS
-ping google.com        בדיקת DNS
-tracert google.com     מעקב אחר הדרך ליעד
-nslookup google.com    שאילתת DNS ידנית
-arp -a                 מכשירים שהמחשב ראה ברשת</pre><button type="button" class="copy-btn" data-copy="ipconfig /all">העתקה</button></div>
+      <div class="cmd"><pre>ipconfig /all          <span dir="rtl">פרטי חיבור מלאים (Windows)</span>
+ping 192.168.1.1       <span dir="rtl">בדיקת Gateway</span>
+ping 8.8.8.8           <span dir="rtl">בדיקת אינטרנט בלי DNS</span>
+ping google.com        <span dir="rtl">בדיקת DNS</span>
+tracert google.com     <span dir="rtl">מעקב אחר הדרך ליעד</span>
+nslookup google.com    <span dir="rtl">שאילתת DNS ידנית</span>
+arp -a                 <span dir="rtl">מכשירים שהמחשב ראה ברשת</span></pre><button type="button" class="copy-btn" data-copy="ipconfig /all" title="העתקת הפקודה: ipconfig /all" aria-label="העתקת הפקודה ipconfig /all" aria-live="polite">העתקה</button></div>
     </section>
 
     <div class="empty-state" id="empty-state">
@@ -1005,10 +1026,27 @@ arp -a                 מכשירים שהמחשב ראה ברשת</pre><button 
   var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
   var resultsLine = document.getElementById("results-line");
   var emptyState = document.getElementById("empty-state");
+  var toolbar = document.querySelector(".toolbar");
+  var layout = document.getElementById("layout");
+  var toc = document.getElementById("toc");
   var activeFilter = "all";
 
+  function maybeScrollToToolbar(){
+    var target = layout.offsetTop - toolbar.offsetHeight;
+    if(window.scrollY > target + 40){
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: target, behavior: reduce ? "auto" : "smooth" });
+    }
+  }
+
   function normalize(s){
-    return (s || "").toLowerCase().replace(/[\u0591-\u05C7]/g,"").trim();
+    return (s || "").toLowerCase()
+      .replace(/\u05BE/g, " ")
+      .replace(/[\u0591-\u05C7]/g, "")
+      .replace(/ך/g, "כ").replace(/ם/g, "מ").replace(/ן/g, "נ")
+      .replace(/ף/g, "פ").replace(/ץ/g, "צ")
+      .replace(/[^a-z0-9\u05D0-\u05EA./]+/g, " ")
+      .replace(/\s+/g, " ").trim();
   }
   // Precompute searchable text per topic
   topics.forEach(function(t){
@@ -1020,7 +1058,8 @@ arp -a                 מכשירים שהמחשב ראה ברשת</pre><button 
     var visible = 0;
     topics.forEach(function(t){
       var catOk = activeFilter === "all" || t.getAttribute("data-cat") === activeFilter;
-      var searchOk = !q || q.split(/\s+/).every(function(word){ return t._searchText.indexOf(word) !== -1; });
+      var words = q ? q.split(/\s+/).map(function(w){ return w.replace(/^\.+|\.+$/g, ""); }).filter(Boolean) : [];
+      var searchOk = words.every(function(word){ return t._searchText.indexOf(word) !== -1; });
       var show = catOk && searchOk;
       t.hidden = !show;
       if(show) visible++;
@@ -1029,6 +1068,8 @@ arp -a                 מכשירים שהמחשב ראה ברשת</pre><button 
     });
     clearBtn.classList.toggle("show", searchInput.value.length > 0);
     emptyState.classList.toggle("show", visible === 0);
+    toc.hidden = visible === 0;
+    layout.classList.toggle("no-toc", visible === 0);
     if(visible === topics.length){
       resultsLine.textContent = "מוצגים כל " + topics.length + " הנושאים";
     } else if(visible === 0){
@@ -1036,51 +1077,88 @@ arp -a                 מכשירים שהמחשב ראה ברשת</pre><button 
     } else {
       resultsLine.textContent = "מוצגים " + visible + " מתוך " + topics.length + " נושאים";
     }
+    onScroll();
   }
 
-  searchInput.addEventListener("input", applyFilter);
+  var searchWasEmpty = true;
+  searchInput.addEventListener("input", function(){
+    var isEmpty = searchInput.value.trim().length === 0;
+    applyFilter();
+    if(searchWasEmpty && !isEmpty) maybeScrollToToolbar();
+    searchWasEmpty = isEmpty;
+  });
+  searchInput.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && searchInput.value){
+      searchInput.value = "";
+      searchWasEmpty = true;
+      applyFilter();
+    }
+  });
   clearBtn.addEventListener("click", function(){
     searchInput.value = "";
+    searchWasEmpty = true;
     applyFilter();
-    searchInput.focus();
+    maybeScrollToToolbar();
+    searchInput.focus({ preventScroll: true });
   });
   chips.forEach(function(chip){
     chip.addEventListener("click", function(){
       activeFilter = chip.getAttribute("data-filter");
       chips.forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
       applyFilter();
+      maybeScrollToToolbar();
     });
   });
   document.getElementById("reset-all").addEventListener("click", function(){
     searchInput.value = "";
+    searchWasEmpty = true;
     activeFilter = "all";
     chips.forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-filter") === "all" ? "true" : "false"); });
     applyFilter();
-    searchInput.focus();
+    maybeScrollToToolbar();
+    searchInput.focus({ preventScroll: true });
   });
 
   // Copy buttons
   document.querySelectorAll(".copy-btn").forEach(function(btn){
+    var originalText = btn.textContent;
+    var originalLabel = btn.getAttribute("aria-label") || originalText;
+    var timer = null;
     btn.addEventListener("click", function(){
       var text = btn.getAttribute("data-copy") || "";
-      function done(){
-        var original = btn.textContent;
-        btn.textContent = "הועתק ✓";
-        setTimeout(function(){ btn.textContent = original; }, 1800);
+      function done(ok){
+        btn.textContent = ok ? "הועתק ✓" : "ההעתקה נכשלה";
+        btn.setAttribute("aria-label", ok ? "הועתק: " + text : "ההעתקה נכשלה");
+        if(timer) clearTimeout(timer);
+        timer = setTimeout(function(){
+          btn.textContent = originalText;
+          btn.setAttribute("aria-label", originalLabel);
+        }, 1800);
       }
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
-      } else { fallback(); }
       function fallback(){
         var ta = document.createElement("textarea");
+        var ok = false;
         ta.value = text;
+        ta.setAttribute("readonly", "");
         ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "0";
         ta.style.opacity = "0";
+        ta.style.fontSize = "16px";
         document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); done(); } catch(e) {}
+        try {
+          ta.focus({ preventScroll: true });
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          ok = document.execCommand("copy");
+        } catch(e) { ok = false; }
         document.body.removeChild(ta);
+        btn.focus({ preventScroll: true });
+        done(ok);
       }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(fallback);
+      } else { fallback(); }
     });
   });
 
@@ -1088,19 +1166,36 @@ arp -a                 מכשירים שהמחשב ראה ברשת</pre><button 
   var ipInput = document.getElementById("ip-input");
   var ipOutput = document.getElementById("ip-output");
   function checkIp(){
-    var val = ipInput.value.trim();
+    var val = ipInput.value.replace(/\s+/g, "");
     ipOutput.classList.add("show");
-    var parts = val.split(".");
-    var valid = parts.length === 4 && parts.every(function(p){
-      return /^\d{1,3}$/.test(p) && Number(p) >= 0 && Number(p) <= 255 && String(Number(p)) === String(parseInt(p,10));
-    });
-    if(!valid){
-      ipOutput.innerHTML = "<p><strong>כתובת לא תקינה.</strong> כתובת IPv4 מורכבת מארבעה מספרים בין 0 ל־255 מופרדים בנקודות, למשל <code dir='ltr'>192.168.1.50</code>.</p>";
+    if(!val){
+      ipInput.setAttribute("aria-invalid", "true");
+      ipOutput.innerHTML = "<p><strong>הזינו כתובת לבדיקה</strong>, למשל <code dir='ltr'>192.168.1.50</code>.</p>";
+      onScroll();
       return;
     }
-    var a = Number(parts[0]), b = Number(parts[1]);
+    var parts = val.split(".");
+    var leadingZero = parts.some(function(p){ return /^\d+$/.test(p) && p.length > 1 && p.charAt(0) === "0"; });
+    var valid = parts.length === 4 && !leadingZero && parts.every(function(p){
+      return /^\d{1,3}$/.test(p) && Number(p) <= 255;
+    });
+    if(!valid){
+      ipInput.setAttribute("aria-invalid", "true");
+      ipOutput.innerHTML = "<p><strong>כתובת לא תקינה.</strong> כתובת IPv4 מורכבת מארבעה מספרים בין 0 ל־255 מופרדים בנקודות, למשל <code dir='ltr'>192.168.1.50</code>." +
+        (leadingZero ? " שימו לב: בלי אפסים מובילים בתחילת מספר." : "") + "</p>";
+      onScroll();
+      return;
+    }
+    ipInput.removeAttribute("aria-invalid");
+    var a = Number(parts[0]), b = Number(parts[1]), c = Number(parts[2]);
     var type, desc;
-    if(a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168)){
+    if(val === "255.255.255.255"){
+      type = "כתובת Broadcast כללית";
+      desc = "כתובת שידור לכל המכשירים ברשת המקומית. לא נותנים אותה למכשיר בודד.";
+    } else if(val === "0.0.0.0"){
+      type = "כתובת לא מוגדרת";
+      desc = "משמשת מכשיר שטרם קיבל כתובת, או כציון של \"כל הכתובות\" בהגדרות שרת. לא כתובת של מכשיר אמיתי.";
+    } else if(a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168)){
       type = "כתובת פרטית";
       desc = "זו כתובת בתוך רשת מקומית (LAN). היא לא נגישה ישירות מהאינטרנט, וכל בית או משרד יכולים להשתמש בה במקביל.";
     } else if(a === 127){
@@ -1112,10 +1207,16 @@ arp -a                 מכשירים שהמחשב ראה ברשת</pre><button 
     } else if(a === 100 && b >= 64 && b <= 127){
       type = "כתובת CGNAT";
       desc = "זו כתובת בטווח של ספקי אינטרנט (100.64.0.0/10). אם זו כתובת ה־WAN בנתב שלכם, אתם מאחורי NAT של הספק — Port Forwarding לא יעבוד בלי כתובת ציבורית אמיתית מהספק.";
+    } else if((a === 192 && b === 0 && c === 2) || (a === 198 && b === 51 && c === 100) || (a === 203 && b === 0 && c === 113)){
+      type = "כתובת תיעוד (TEST-NET)";
+      desc = "טווח שמור לדוגמאות ותיעוד בלבד — כתובות כאלה לא קיימות באינטרנט האמיתי ולא שייכות לאף ספק.";
+    } else if(a === 198 && (b === 18 || b === 19)){
+      type = "כתובת בדיקות (Benchmarking)";
+      desc = "טווח שמור לבדיקות ביצועים של ציוד רשת, לא לשימוש רגיל של מכשירים.";
     } else if(a >= 224 && a <= 239){
       type = "כתובת Multicast";
       desc = "כתובת לשידור לקבוצת מכשירים בבת אחת, למשל שידורי וידאו ברשת. לא נותנים אותה למכשיר בודד.";
-    } else if(a === 0 || a >= 240){
+    } else if(a === 0 || a >= 240 || (a === 192 && b === 0 && c === 0)){
       type = "כתובת שמורה";
       desc = "טווח שמור שאינו בשימוש רגיל למכשירים.";
     } else {
@@ -1123,6 +1224,7 @@ arp -a                 מכשירים שהמחשב ראה ברשת</pre><button 
       desc = "זו כתובת באינטרנט הציבורי. אם זו כתובת ה־WAN של הנתב שלכם, אפשר להגיע אליה מבחוץ (בכפוף לכללי חומת האש והפורטים).";
     }
     ipOutput.innerHTML = "<p><strong>" + type + "</strong></p><p>" + desc + "</p>";
+    onScroll();
   }
   document.getElementById("ip-check").addEventListener("click", checkIp);
   ipInput.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); checkIp(); } });
@@ -1149,23 +1251,35 @@ arp -a                 מכשירים שהמחשב ראה ברשת</pre><button 
       symptomOutput.classList.remove("show");
       symptomOutput.innerHTML = "";
     }
+    onScroll();
   });
 
   // Reading progress + back to top
   var progress = document.getElementById("progress");
   var toTop = document.getElementById("to-top");
   function onScroll(){
+    if(!progress || !toTop) return;
     var doc = document.documentElement;
     var max = doc.scrollHeight - window.innerHeight;
-    var pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    var pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
     progress.style.width = pct + "%";
-    toTop.classList.toggle("show", window.scrollY > 900);
+    toTop.classList.toggle("show", window.scrollY > 900 || document.activeElement === toTop);
+  }
+  function measureToolbar(){
+    document.documentElement.style.setProperty("--toolbar-h", toolbar.offsetHeight + "px");
   }
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", function(){ measureToolbar(); onScroll(); });
+  window.addEventListener("load", function(){ measureToolbar(); onScroll(); });
+  if(window.ResizeObserver) new ResizeObserver(measureToolbar).observe(toolbar);
+  measureToolbar();
   onScroll();
+  toTop.addEventListener("blur", onScroll);
   toTop.addEventListener("click", function(){
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    var title = document.getElementById("page-title");
+    if(title) title.focus({ preventScroll: true });
   });
 
   applyFilter();
