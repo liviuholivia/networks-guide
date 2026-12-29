@@ -1,0 +1,1175 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="מדריך רשתות מפורט בעברית: NAT, LAN, WAN, DHCP, DNS, VLAN, VPN, כתובות IP, Gateway, Port Forwarding, DMZ, IPv4, IPv6, Routing ופתרון תקלות.">
+<link rel="icon" href="data:,">
+<title>מדריך רשתות — NAT, LAN, WAN, DHCP, DNS, VLAN, VPN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f9; --surface:#ffffff; --surface-2:#f4f8fc; --ink:#10233c; --muted:#43597a;
+  --line:#c9d8ea; --accent:#0067b9; --accent-strong:#004e8c; --accent-soft:#e1effc;
+  --teal:#007a6e; --teal-soft:#e0f4f0; --amber:#8a5a00; --amber-soft:#fdf0d3;
+  --red:#b3261e; --red-soft:#fdecea; --code-bg:#0d2138; --code-ink:#d9ecff;
+  --hero-bg:#0a1e38; --hero-ink:#ffffff; --hero-muted:#c4dcf5;
+  --shadow:0 10px 30px rgba(16,45,84,.10); --radius:18px;
+  --focus:#ff8f00;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#081120; --surface:#101f35; --surface-2:#0c1a2e; --ink:#eaf2fc; --muted:#b3c6de;
+    --line:#2a4465; --accent:#5db3f5; --accent-strong:#9fd2fb; --accent-soft:#14304f;
+    --teal:#4fd1c0; --teal-soft:#0d2f33; --amber:#ffc95c; --amber-soft:#3a2c08;
+    --red:#ff9d97; --red-soft:#3d1714; --code-bg:#050f1e; --code-ink:#d9ecff;
+    --hero-bg:#061527; --shadow:0 10px 30px rgba(0,0,0,.35); --focus:#ffb74d;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  font-size:1.0625rem;line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+::selection{background:var(--accent);color:#fff}
+a{color:var(--accent-strong);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:.14em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.skip-link{
+  position:absolute;inset-block-start:-100px;inset-inline-start:1rem;z-index:100;
+  background:var(--ink);color:var(--surface);padding:.7rem 1.1rem;border-radius:0 0 12px 12px;
+  font-weight:700;text-decoration:none;
+}
+.skip-link:focus{inset-block-start:0;color:var(--surface)}
+#progress{position:fixed;inset-block-start:0;inset-inline-start:0;height:4px;width:0;background:var(--teal);z-index:60}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:1rem}
+@media(min-width:720px){.wrap{padding-inline:1.5rem}}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--hero-bg);color:var(--hero-ink);position:relative;overflow:hidden}
+.hero .wrap{padding-block:2.2rem 2.6rem;position:relative;z-index:1}
+.hero-nodes{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.credit{font-size:.9rem;font-weight:600;color:var(--hero-muted);letter-spacing:.02em;margin:0 0 1.2rem}
+.hero h1{font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.15;margin:0 0 .7rem;font-weight:900}
+.hero h1 .en{color:#6fc3ff}
+.hero .lede{font-size:clamp(1.05rem,2.6vw,1.3rem);color:var(--hero-muted);max-width:46rem;margin:0 0 1.6rem;line-height:1.65}
+.hero-stats{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:0;padding:0}
+.hero-stats li{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.35rem 1rem;font-weight:600;font-size:.95rem}
+.hero-stats b{color:#6fc3ff}
+
+/* ---------- Toolbar ---------- */
+.toolbar{
+  position:sticky;top:0;z-index:50;background:var(--surface);
+  border-block-end:1px solid var(--line);box-shadow:0 4px 18px rgba(16,45,84,.08);
+}
+.toolbar .wrap{padding-block:.8rem;display:flex;flex-direction:column;gap:.7rem}
+.search-row{display:flex;gap:.6rem;align-items:stretch}
+.search-box{position:relative;flex:1}
+.search-box svg{position:absolute;inset-inline-start:.85rem;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
+.search-box input{
+  width:100%;min-height:48px;padding:.6rem 2.7rem .6rem 1rem;border:2px solid var(--line);
+  border-radius:14px;background:var(--surface-2);font-size:1.05rem;
+}
+.search-box input::placeholder{color:var(--muted)}
+.clear-btn{
+  min-height:48px;min-width:48px;padding:.5rem 1.1rem;border-radius:14px;font-weight:700;
+  border:2px solid var(--line);background:var(--surface);display:none;
+}
+.clear-btn.show{display:block}
+.filters{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{
+  min-height:44px;padding:.4rem 1.05rem;border-radius:999px;border:2px solid var(--line);
+  background:var(--surface);font-weight:700;font-size:.98rem;
+}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{color:#04182e}}
+.results-line{margin:0;color:var(--muted);font-size:.95rem;font-weight:600}
+
+/* ---------- Layout ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem;padding-block:1.6rem 3rem}
+.layout>*{min-width:0}
+@media(min-width:980px){
+  .layout{grid-template-columns:270px minmax(0,1fr);align-items:start}
+  .toc{position:sticky;top:150px}
+}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;box-shadow:var(--shadow)}
+.toc h2{font-size:1.1rem;margin:0 0 .7rem}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+@media(max-width:979px){.toc ol{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+.toc a{
+  display:flex;align-items:center;gap:.55rem;padding:.5rem .6rem;border-radius:10px;
+  text-decoration:none;color:var(--ink);font-weight:600;min-height:44px;
+}
+.toc a:hover{background:var(--accent-soft)}
+.toc .num{
+  flex:none;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);
+  color:var(--accent-strong);display:grid;place-items:center;font-size:.85rem;font-weight:800;
+}
+.toc a[hidden]{display:none}
+
+/* ---------- Topic sections ---------- */
+.topics{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem;min-width:0}
+.topics>*{min-width:0}
+.topic{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem 1.25rem;box-shadow:var(--shadow);scroll-margin-top:165px;
+  min-width:0;overflow-wrap:break-word;
+}
+@media(min-width:720px){.topic{padding:2rem}}
+.topic[hidden]{display:none}
+.topic-head{display:flex;gap:1rem;align-items:flex-start;margin-block-end:1rem}
+.topic-icon{
+  flex:none;width:56px;height:56px;border-radius:16px;background:var(--accent-soft);
+  color:var(--accent-strong);display:grid;place-items:center;
+}
+.topic-icon svg{width:30px;height:30px}
+.topic h2{font-size:clamp(1.45rem,4vw,1.9rem);line-height:1.3;margin:0;font-weight:800}
+.topic h2 .en{color:var(--accent-strong)}
+.topic .tagline{margin:.25rem 0 0;color:var(--muted);font-weight:600}
+.topic h3{font-size:1.18rem;margin:1.6rem 0 .5rem;font-weight:800}
+.topic p{margin:.55rem 0}
+.topic ul,.topic ol{margin:.55rem 0;padding-inline-start:1.4rem}
+.topic li{margin-block:.3rem}
+strong{font-weight:700}
+code,.mono{font-family:"IBM Plex Mono",Consolas,monospace;font-size:.94em}
+p code,li code,td code{background:var(--accent-soft);color:var(--accent-strong);padding:.08em .4em;border-radius:6px;direction:ltr;unicode-bidi:embed}
+.key-idea{
+  background:var(--teal-soft);border:1px solid var(--teal);border-radius:14px;
+  padding:1rem 1.2rem;margin-block:1rem;
+}
+.key-idea p{margin:0}
+.key-idea .label{font-weight:800;color:var(--teal);display:block;margin-block-end:.25rem}
+.warn{background:var(--amber-soft);border:1px solid var(--amber);border-radius:14px;padding:1rem 1.2rem;margin-block:1rem}
+.warn .label{font-weight:800;color:var(--amber);display:block;margin-block-end:.25rem}
+.warn p{margin:0}
+.danger{background:var(--red-soft);border:1px solid var(--red);border-radius:14px;padding:1rem 1.2rem;margin-block:1rem}
+.danger .label{font-weight:800;color:var(--red);display:block;margin-block-end:.25rem}
+.danger p{margin:0}
+.example{background:var(--surface-2);border:1px dashed var(--line);border-radius:14px;padding:1rem 1.2rem;margin-block:1rem}
+.example .label{font-weight:800;color:var(--accent-strong);display:block;margin-block-end:.25rem}
+.example p:first-of-type{margin-block-start:0}
+.example p:last-child{margin-block-end:0}
+
+/* flow diagram */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:.5rem;margin-block:1rem;list-style:none;padding:0}
+.flow li{
+  flex:1 1 130px;background:var(--surface-2);border:2px solid var(--line);border-radius:14px;
+  padding:.8rem .9rem;margin:0;text-align:center;
+}
+.flow li b{display:block;font-size:1.02rem}
+.flow li span{color:var(--muted);font-size:.92rem;line-height:1.5;display:block}
+.flow .arrow{flex:0 0 auto;align-self:center;background:none;border:none;padding:0;font-size:1.3rem;color:var(--accent-strong);font-weight:800}
+@media(max-width:640px){.flow{flex-direction:column}.flow .arrow{transform:rotate(-90deg)}}
+
+/* tables */
+table{width:100%;border-collapse:collapse;margin-block:1rem;font-size:.99rem;table-layout:fixed}
+caption{text-align:start;font-weight:800;padding-block-end:.5rem}
+th,td{border:1px solid var(--line);padding:.6rem .75rem;text-align:start;vertical-align:top;overflow-wrap:anywhere}
+thead th{background:var(--accent-soft);color:var(--accent-strong)}
+tbody th{background:var(--surface-2)}
+
+/* code blocks */
+.cmd{position:relative;margin-block:1rem;min-width:0;max-width:100%}
+.cmd pre{
+  margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:14px;
+  padding:1rem 1.1rem;padding-inline-end:6.5rem;direction:ltr;text-align:left;
+  white-space:pre-wrap;overflow-wrap:anywhere;
+  font-family:"IBM Plex Mono",Consolas,monospace;font-size:.93rem;line-height:1.7;
+}
+.copy-btn{
+  position:absolute;top:.55rem;inset-inline-end:.55rem;min-height:40px;padding:.3rem .9rem;
+  border-radius:10px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);
+  color:#fff;font-weight:700;font-size:.9rem;
+}
+.copy-btn:hover{background:rgba(255,255,255,.25)}
+
+/* checklists */
+.checklist{list-style:none;padding:0!important;display:grid;gap:.5rem}
+.checklist li{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
+  padding:.65rem 1rem .65rem .8rem;margin:0;display:flex;gap:.65rem;align-items:flex-start;
+}
+.checklist .mark{flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-weight:900;margin-block-start:.15rem}
+
+/* tools */
+.tool-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+@media(min-width:820px){.tool-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.tool{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:1.2rem;min-width:0}
+.tool h3{margin-block-start:0}
+.tool label{font-weight:700;display:block;margin-block-end:.4rem}
+.tool input,.tool select{
+  width:100%;min-height:48px;padding:.55rem .9rem;border:2px solid var(--line);
+  border-radius:12px;background:var(--surface);font-size:1.02rem;
+}
+.tool input{direction:ltr;text-align:left;font-family:"IBM Plex Mono",Consolas,monospace}
+.tool .go{
+  margin-block-start:.7rem;min-height:48px;width:100%;border:none;border-radius:12px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:1.05rem;padding:.6rem 1rem;
+}
+@media (prefers-color-scheme:dark){.tool .go{color:#04182e}}
+.tool-output{margin-block-start:.9rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;display:none}
+.tool-output.show{display:block}
+.tool-output p{margin:.3rem 0}
+
+.empty-state{
+  display:none;background:var(--surface);border:2px dashed var(--line);border-radius:var(--radius);
+  padding:2.5rem 1.5rem;text-align:center;
+}
+.empty-state.show{display:block}
+.empty-state h2{margin:0 0 .5rem}
+.empty-state button{
+  min-height:48px;padding:.55rem 1.4rem;border-radius:12px;border:none;
+  background:var(--accent);color:#fff;font-weight:800;margin-block-start:.8rem;
+}
+@media (prefers-color-scheme:dark){.empty-state button{color:#04182e}}
+
+footer{border-block-start:1px solid var(--line);background:var(--surface)}
+footer .wrap{padding-block:2rem 2.6rem}
+footer h2{font-size:1.15rem;margin:0 0 .5rem}
+footer p{color:var(--muted);margin:.4rem 0;max-width:52rem}
+footer .credit{color:var(--muted)}
+.to-top{
+  position:fixed;inset-block-end:calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  inset-inline-end:1rem;z-index:55;min-width:52px;min-height:52px;border-radius:50%;
+  border:2px solid var(--line);background:var(--surface);color:var(--accent-strong);
+  font-size:1.3rem;font-weight:900;box-shadow:var(--shadow);display:none;
+}
+.to-top.show{display:block}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media print{
+  .toolbar,.to-top,#progress,.copy-btn,.toc{display:none!important}
+  body{background:#fff}.topic{box-shadow:none;break-inside:avoid-page}
+  .layout{grid-template-columns:1fr}
+}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"></head>
+<body>
+<a class="skip-link" href="#main">דלגו לתוכן המדריך</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="hero">
+  <svg class="hero-nodes" aria-hidden="true" focusable="false" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice">
+    <g stroke="#2f6fb3" stroke-width="1.5" opacity=".65">
+      <path d="M80 340 L260 200 L470 290 L700 140 L940 240 L1120 110" fill="none"/>
+      <path d="M260 200 L420 90 L700 140 M470 290 L640 350 L940 240 M420 90 L1120 110" fill="none"/>
+    </g>
+    <g fill="#6fc3ff">
+      <circle cx="80" cy="340" r="7"/><circle cx="260" cy="200" r="9"/><circle cx="470" cy="290" r="7"/>
+      <circle cx="700" cy="140" r="10"/><circle cx="940" cy="240" r="7"/><circle cx="1120" cy="110" r="8"/>
+      <circle cx="420" cy="90" r="6"/><circle cx="640" cy="350" r="6"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <p class="credit"><span dir="ltr" lang="en">Created by Liviu Holivia</span></p>
+    <h1>מדריך רשתות <span class="en" dir="ltr" lang="en">Networking Guide</span></h1>
+    <p class="lede">הסבר מפורט בעברית, בגובה העיניים ועם דוגמאות מהשטח: איך רשת ביתית ועסקית באמת עובדת — מ־LAN ו־WAN, דרך NAT, DHCP ו־DNS, ועד VLAN, VPN ופתרון תקלות צעד אחר צעד.</p>
+    <ul class="hero-stats">
+      <li><b>14</b> נושאים מפורטים</li>
+      <li>דוגמאות מהשטח</li>
+      <li>פקודות בדיקה מוכנות</li>
+      <li>חיפוש מהיר בכל המדריך</li>
+    </ul>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="search-row" role="search">
+      <div class="search-box">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <label class="sr-only" for="search">חיפוש במדריך</label>
+        <input id="search" type="search" placeholder="חפשו נושא: NAT, DNS, פורט, תקלה…" autocomplete="off" aria-describedby="results-line">
+      </div>
+      <button type="button" class="clear-btn" id="clear-search">ניקוי</button>
+    </div>
+    <div class="filters" role="group" aria-label="סינון נושאים לפי תחום">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">הכל</button>
+      <button type="button" class="chip" data-filter="basics" aria-pressed="false">יסודות</button>
+      <button type="button" class="chip" data-filter="services" aria-pressed="false">שירותי רשת</button>
+      <button type="button" class="chip" data-filter="advanced" aria-pressed="false">מתקדם ואבטחה</button>
+      <button type="button" class="chip" data-filter="trouble" aria-pressed="false">תקלות וכלים</button>
+    </div>
+    <p class="results-line" id="results-line" role="status" aria-live="polite">מוצגים כל 14 הנושאים</p>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="תוכן העניינים של המדריך">
+    <h2>תוכן העניינים</h2>
+    <ol id="toc-list">
+      <li><a href="#lan-wan" data-toc="lan-wan"><span class="num" aria-hidden="true">1</span>LAN ו־WAN</a></li>
+      <li><a href="#ip" data-toc="ip"><span class="num" aria-hidden="true">2</span>IP פרטי וציבורי</a></li>
+      <li><a href="#gateway" data-toc="gateway"><span class="num" aria-hidden="true">3</span>Gateway ו־Subnet</a></li>
+      <li><a href="#nat" data-toc="nat"><span class="num" aria-hidden="true">4</span>NAT</a></li>
+      <li><a href="#port-forwarding" data-toc="port-forwarding"><span class="num" aria-hidden="true">5</span>Port Forwarding</a></li>
+      <li><a href="#dmz" data-toc="dmz"><span class="num" aria-hidden="true">6</span>DMZ</a></li>
+      <li><a href="#dhcp" data-toc="dhcp"><span class="num" aria-hidden="true">7</span>DHCP</a></li>
+      <li><a href="#dns" data-toc="dns"><span class="num" aria-hidden="true">8</span>DNS</a></li>
+      <li><a href="#routing" data-toc="routing"><span class="num" aria-hidden="true">9</span>Routing</a></li>
+      <li><a href="#vlan" data-toc="vlan"><span class="num" aria-hidden="true">10</span>VLAN</a></li>
+      <li><a href="#vpn" data-toc="vpn"><span class="num" aria-hidden="true">11</span>VPN</a></li>
+      <li><a href="#ipv4-ipv6" data-toc="ipv4-ipv6"><span class="num" aria-hidden="true">12</span>IPv4 ו־IPv6</a></li>
+      <li><a href="#troubleshooting" data-toc="troubleshooting"><span class="num" aria-hidden="true">13</span>תקלות נפוצות</a></li>
+      <li><a href="#tools" data-toc="tools"><span class="num" aria-hidden="true">14</span>כלים מהירים ומונחון</a></li>
+    </ol>
+  </nav>
+
+  <main id="main" class="topics" tabindex="-1">
+    <!-- 1 LAN WAN -->
+    <section class="topic" id="lan-wan" data-cat="basics" data-search="lan wan local wide area network רשת מקומית רשת רחבה בית משרד אינטרנט ראוטר נתב ספק isp">
+      <div class="topic-head">
+        <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="8.5" y="3" width="7" height="7" rx="1.5"/><path d="M12 10v4M6.5 14v-2h11v2"/></svg></div>
+        <div>
+          <h2><span class="en" dir="ltr" lang="en">LAN</span> ו־<span class="en" dir="ltr" lang="en">WAN</span> — הרשת בבית והרשת בחוץ</h2>
+          <p class="tagline">שתי הרשתות שכל נתב מחבר ביניהן</p>
+        </div>
+      </div>
+      <div class="key-idea"><span class="label">בקצרה</span>
+        <p><strong>LAN</strong> היא הרשת המקומית שלכם — כל המכשירים בבית או במשרד. <strong>WAN</strong> היא הרשת הרחבה שמחוץ לכם — בפועל, החיבור לספק האינטרנט ולאינטרנט כולו. הנתב (ראוטר) יושב באמצע ומחבר בין השתיים.</p>
+      </div>
+      <h3>מה זה LAN?</h3>
+      <p>LAN הם ראשי תיבות של <span dir="ltr" lang="en">Local Area Network</span> — רשת מקומית. זו הרשת הפרטית בתוך הבית או המשרד: המחשבים, הטלפונים, הטלוויזיה החכמה, המדפסת, המצלמות והשרת הביתי. כל המכשירים האלה מחוברים לנתב בכבל רשת או ב־Wi-Fi, ומדברים זה עם זה במהירות גבוהה בלי לצאת לאינטרנט.</p>
+      <p>דוגמה: כשאתם מדפיסים מהמחשב למדפסת בבית, או מעבירים קובץ בין שני מחשבים באותה רשת — התנועה נשארת בתוך ה־LAN ולא עוברת דרך ספק האינטרנט. לכן זה עובד גם כשהאינטרנט מנותק, וזו גם בדיקה חשובה בתקלות: אם המכשירים בבית מדברים זה עם זה אבל אין אינטרנט — הבעיה כנראה בצד ה־WAN.</p>
+      <h3>מה זה WAN?</h3>
+      <p>WAN הם ראשי תיבות של <span dir="ltr" lang="en">Wide Area Network</span> — רשת רחבה. בנתב הביתי, פורט ה־WAN הוא החיבור החוצה: לספק האינטרנט (ISP), ומשם לאינטרנט העולמי. בנתבים רבים הפורט הזה מסומן בצבע שונה או בכיתוב WAN / Internet, ובו מחברים את המודם או את כבל הסיב/הנחושת מהספק.</p>
+      <p>בעסקים, WAN יכול להיות גם חיבור בין סניפים: למשל חברה עם משרד בתל אביב ומחסן בחיפה מחברת את שתי הרשתות המקומיות דרך קו WAN ייעודי או דרך VPN מעל האינטרנט, כך שמבחינת העובדים זו רשת אחת גדולה.</p>
+      <ol class="flow" aria-label="תרשים זרימה: מהמכשיר בבית אל האינטרנט">
+        <li><b>מכשירים בבית</b><span>מחשב, טלפון, טלוויזיה — רשת LAN</span></li>
+        <li class="arrow" aria-hidden="true">←</li>
+        <li><b>הנתב</b><span>מחבר LAN ל־WAN, מחלק כתובות, מבצע NAT</span></li>
+        <li class="arrow" aria-hidden="true">←</li>
+        <li><b>ספק האינטרנט</b><span>החיבור החוצה — WAN</span></li>
+        <li class="arrow" aria-hidden="true">←</li>
+        <li><b>האינטרנט</b><span>אתרים, שירותים, שרתים בעולם</span></li>
+      </ol>
+      <table>
+        <caption>השוואה בין LAN ל־WAN</caption>
+        <thead><tr><th scope="col">מאפיין</th><th scope="col">LAN</th><th scope="col">WAN</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">טווח</th><td>בית, משרד, בניין אחד</td><td>עיר, מדינה, כל העולם</td></tr>
+          <tr><th scope="row">מי מנהל</th><td>אתם — הנתב שלכם</td><td>ספק האינטרנט וחברות תקשורת</td></tr>
+          <tr><th scope="row">כתובות IP</th><td>פרטיות, למשל <code>192.168.1.50</code></td><td>ציבורית אחת (או יותר) מהספק</td></tr>
+          <tr><th scope="row">מהירות טיפוסית</th><td>1–10 גיגה־ביט בכבל, מאות מגה ב־Wi-Fi</td><td>לפי חבילת הספק — למשל 300/30 או 1000/250</td></tr>
+          <tr><th scope="row">עלות</th><td>ציוד חד־פעמי</td><td>מנוי חודשי לספק</td></tr>
+        </tbody>
+      </table>
+      <div class="example"><span class="label">מהשטח</span>
+        <p>לקוח מתקשר: "אין אינטרנט בבית". הבדיקה הראשונה: האם המחשב מגיע לנתב עצמו? נכנסים לממשק הנתב בכתובת <code>192.168.1.1</code>. אם הממשק נפתח — ה־LAN תקין, והבעיה בחיבור ה־WAN או אצל הספק. אם גם הממשק לא נפתח — הבעיה מקומית: כבל, Wi-Fi או הנתב עצמו. החלוקה הפשוטה הזו חוסכת חצי מזמן האבחון.</p>
+      </div>
+      <h3>טעויות נפוצות</h3>
+      <ul>
+        <li><strong>חיבור כבל מהמודם לפורט LAN במקום WAN</strong> — הנתב לא יקבל אינטרנט, ולפעמים שני מכשירים יחלקו כתובות ויגרמו לבלגן.</li>
+        <li><strong>שני נתבים בשרשרת בלי תכנון</strong> (Double NAT) — נוצרות שתי רשתות LAN נפרדות, מכשירים לא רואים זה את זה, ומשחקים ומצלמות מתקשים. הפתרון: אחד מהם במצב Bridge או Access Point.</li>
+        <li><strong>חשיבה שמהירות Wi-Fi היא מהירות האינטרנט</strong> — ה־LAN יכול להיות מהיר מאוד, אבל צוואר הבקבוק הוא חבילת ה־WAN.</li>
+      </ul>
+    </section>
+
+    <!-- 2 IP -->
+    <section class="topic" id="ip" data-cat="basics" data-search="ip address כתובת פרטית ציבורית private public 192.168 10.0 172.16 cgnat סטטית דינמית">
+      <div class="topic-head">
+        <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div>
+          <h2>כתובת <span class="en" dir="ltr" lang="en">IP</span> פרטית וציבורית</h2>
+          <p class="tagline">הכתובת בתוך הבית מול הכתובת שהעולם רואה</p>
+        </div>
+      </div>
+      <div class="key-idea"><span class="label">בקצרה</span>
+        <p>כל מכשיר ברשת צריך כתובת IP כדי שידעו לאן לשלוח לו מידע — כמו כתובת בית. בתוך ה־LAN משתמשים ב<strong>כתובות פרטיות</strong> שחוזרות על עצמן בכל בית בעולם. באינטרנט משתמשים ב<strong>כתובת ציבורית</strong> אחת וייחודית, שהנתב מקבל מהספק ומשתף בין כל המכשירים בבית בעזרת NAT.</p>
+      </div>
+      <h3>כתובת פרטית — בתוך הרשת שלכם</h3>
+      <p>ארגון התקינה IETF שמר שלושה טווחים של כתובות לשימוש פרטי בלבד. הכתובות האלה לעולם לא מופיעות באינטרנט הציבורי, ולכן כל בית ומשרד יכולים להשתמש בהן במקביל בלי להתנגש:</p>
+      <table>
+        <caption>טווחי הכתובות הפרטיות ב־IPv4</caption>
+        <thead><tr><th scope="col">טווח</th><th scope="col">דוגמה נפוצה</th><th scope="col">איפה פוגשים אותו</th></tr></thead>
+        <tbody>
+          <tr><td><code>192.168.0.0 – 192.168.255.255</code></td><td><code>192.168.1.50</code></td><td>רוב הנתבים הביתיים</td></tr>
+          <tr><td><code>10.0.0.0 – 10.255.255.255</code></td><td><code>10.0.0.5</code></td><td>ארגונים גדולים, רשתות עסקיות, חלק מהספקים</td></tr>
+          <tr><td><code>172.16.0.0 – 172.31.255.255</code></td><td><code>172.16.4.20</code></td><td>ארגונים, מערכות וירטואליזציה, Docker</td></tr>
+        </tbody>
+      </table>
+      <p>עוד כתובת מיוחדת שכדאי להכיר: <code>127.0.0.1</code> — "localhost", המחשב מדבר עם עצמו. וכתובת שמתחילה ב־<code>169.254</code> היא סימן אזהרה: המכשיר לא קיבל כתובת מ־DHCP ובחר לעצמו כתובת חירום — בדרך כלל אומר שיש תקלה בחיבור או בשרת ה־DHCP.</p>
+      <h3>כתובת ציבורית — הפנים שלכם באינטרנט</h3>
+      <p>הכתובת הציבורית היא זו שהספק מקצה לחיבור שלכם. כשאתם נכנסים לאתר, האתר רואה את הכתובת הציבורית של הנתב — לא את הכתובת הפרטית של המחשב. כל המכשירים בבית חולקים אותה כתובת ציבורית אחת, והנתב זוכר מי ביקש מה כדי להחזיר את התשובה למכשיר הנכון (זה תפקיד ה־NAT, בנושא 4).</p>
+      <ul>
+        <li><strong>כתובת דינמית</strong> — משתנה מדי פעם, למשל אחרי ניתוק או הפעלה מחדש של הנתב. זה המצב הרגיל בחבילות ביתיות.</li>
+        <li><strong>כתובת קבועה (Static IP)</strong> — לא משתנה, בדרך כלל בתשלום נוסף או בחבילה עסקית. נחוצה כשמריצים שרת, מצלמות עם גישה מבחוץ, או VPN בין סניפים.</li>
+        <li><strong>CGNAT</strong> — חלק מהספקים שמים לקוחות רבים מאחורי כתובת ציבורית משותפת אחת (טווח <code>100.64.0.0/10</code>). זה חוסך כתובות לספק, אבל שובר Port Forwarding וגישה מבחוץ. אם ה־WAN IP בנתב מתחיל ב־<code>100.64</code> עד <code>100.127</code> — אתם מאחורי CGNAT, וצריך לבקש מהספק כתובת ציבורית אמיתית.</li>
+      </ul>
+      <div class="example"><span class="label">מהשטח</span>
+        <p>איך בודקים מה הכתובת הציבורית שלכם? נכנסים לאתר כמו "what is my ip" — או בודקים בממשק הנתב מה כתובת ה־WAN. אם שתי הכתובות שונות, יש NAT נוסף בדרך (CGNAT או נתב שני). זו בדיקה של דקה שחוסכת שעות כשמנסים לפתוח פורט למצלמות וזה "פשוט לא עובד".</p>
+      </div>
+      <h3>בדיקה מהירה מהמחשב</h3>
+      <div class="cmd"><pre>ipconfig        (Windows)
+ip addr         (Linux)
+ifconfig        (macOS)</pre><button type="button" class="copy-btn" data-copy="ipconfig">העתקה</button></div>
+      <p>בפלט מחפשים את שורת IPv4 Address — זו הכתובת הפרטית של המחשב, ולידה Default Gateway ו־Subnet Mask שנסביר בנושא הבא. בסוף המדריך יש כלי שמזהה מיד אם כתובת היא פרטית, ציבורית או מיוחדת.</p>
+    </section>
+
+    <!-- 3 Gateway -->
+    <section class="topic" id="gateway" data-cat="basics" data-search="gateway default gateway שער subnet mask מסכת רשת cidr 255.255.255.0 /24 broadcast">
+      <div class="topic-head">
+        <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8a8 8 0 0 1 16 0v13"/><path d="M2 21h20M12 21v-8"/></svg></div>
+        <div>
+          <h2><span class="en" dir="ltr" lang="en">Gateway</span> ו־<span class="en" dir="ltr" lang="en">Subnet Mask</span></h2>
+          <p class="tagline">השער החוצה מהרשת, והגבול שמגדיר מי "שכן" ומי לא</p>
+        </div>
+      </div>
+      <div class="key-idea"><span class="label">בקצרה</span>
+        <p><strong>Default Gateway</strong> הוא "הדלת החוצה" — בדרך כלל הנתב עצמו, למשל <code>192.168.1.1</code>. כל תנועה ליעד שלא נמצא ברשת המקומית נשלחת אליו. <strong>Subnet Mask</strong> היא מה שמגדיר מה נחשב "רשת מקומית" ומה נחשב "בחוץ".</p>
+      </div>
+      <h3>איך המחשב מחליט לאן לשלוח?</h3>
+      <p>בכל פעם שמחשב שולח מידע, הוא שואל את עצמו שאלה אחת: האם היעד נמצא ברשת שלי? אם כן — שולחים ישירות למכשיר. אם לא — שולחים ל־Gateway, והוא כבר יידע להמשיך הלאה. בלי Gateway מוגדר, המחשב יכול לדבר רק עם מכשירים באותה רשת — מדפסת כן, אינטרנט לא.</p>
+      <h3>מה עושה ה־Subnet Mask?</h3>
+      <p>המסכה מחלקת את כתובת ה־IP לשני חלקים: חלק הרשת וחלק המכשיר. הדוגמה הנפוצה ביותר בבית היא <code>255.255.255.0</code>, שנכתבת גם בקיצור <code>/24</code>. המשמעות: שלושת המספרים הראשונים הם שם הרשת, והמספר האחרון מזהה את המכשיר. כך <code>192.168.1.50</code> ו־<code>192.168.1.80</code> הם שכנים באותה רשת, אבל <code>192.168.2.50</code> נמצא ברשת אחרת — וכל תנועה אליו תעבור דרך ה־Gateway.</p>
+      <table>
+        <caption>מסכות נפוצות ומספר הכתובות בהן</caption>
+        <thead><tr><th scope="col">מסכה</th><th scope="col">קיצור</th><th scope="col">כתובות למכשירים</th><th scope="col">שימוש טיפוסי</th></tr></thead>
+        <tbody>
+          <tr><td><code>255.255.255.0</code></td><td><code>/24</code></td><td>254</td><td>בית, משרד קטן</td></tr>
+          <tr><td><code>255.255.254.0</code></td><td><code>/23</code></td><td>510</td><td>משרד בינוני</td></tr>
+          <tr><td><code>255.255.0.0</code></td><td><code>/16</code></td><td>65,534</td><td>ארגון גדול</td></tr>
+          <tr><td><code>255.255.255.252</code></td><td><code>/30</code></td><td>2</td><td>חיבור נקודה־לנקודה בין שני נתבים</td></tr>
+        </tbody>
+      </table>
+      <p>בכל רשת יש שתי כתובות שמורות שאסור לתת למכשיר: הכתובת הראשונה היא <strong>כתובת הרשת</strong> עצמה (למשל <code>192.168.1.0</code>), והאחרונה היא <strong>Broadcast</strong> (<code>192.168.1.255</code>) — כתובת ששולחת לכולם בבת אחת. לכן ב־<code>/24</code> יש 256 כתובות אבל רק 254 למכשירים.</p>
+      <div class="warn"><span class="label">שימו לב</span>
+        <p>מסכה שגויה היא תקלה קלאסית שקשה לזהות: המחשב "חושב" שיעד מסוים נמצא אצלו ברשת ושולח ישירות, אבל בפועל היעד רחוק — והחיבור פשוט נתקע בלי הודעת שגיאה ברורה. אם הגדרתם כתובת ידנית, בדקו את המסכה פעמיים.</p>
+      </div>
+      <div class="example"><span class="label">מהשטח</span>
+        <p>משרד קטן גדל: היו 200 מכשירים, נוספו טלפוני IP ומצלמות, ופתאום מכשירים חדשים לא מקבלים כתובת. הסיבה: רשת <code>/24</code> עם 254 כתובות התמלאה. הפתרון המקצועי הוא לא רק להרחיב ל־<code>/23</code>, אלא לחלק ל־VLANים נפרדים — מחשבים, טלפונים, מצלמות ואורחים — כמו שנסביר בנושא 10.</p>
+      </div>
+      <h3>בדיקה מהירה</h3>
+      <div class="cmd"><pre>ping 192.168.1.1     ← בדיקה שה-Gateway עונה
+ping 8.8.8.8         ← בדיקה שהאינטרנט עונה (בלי DNS)</pre><button type="button" class="copy-btn" data-copy="ping 192.168.1.1">העתקה</button></div>
+      <p>אם ה־Gateway עונה אבל <code>8.8.8.8</code> לא — הבעיה בחיבור החוצה (WAN/ספק). אם שניהם עונים אבל אתרים לא נפתחים בשם — הבעיה ב־DNS. זו שיטת האבחון הבסיסית ביותר, והיא עובדת כמעט תמיד.</p>
+    </section>
+    <!-- 4 NAT -->
+    <section class="topic" id="nat" data-cat="services" data-search="nat pat network address translation תרגום כתובות פורטים double nat סוגי nat open moderate strict משחקים">
+      <div class="topic-head">
+        <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg></div>
+        <div>
+          <h2><span class="en" dir="ltr" lang="en">NAT</span> — תרגום כתובות רשת</h2>
+          <p class="tagline">איך עשרות מכשירים בבית חולקים כתובת ציבורית אחת</p>
+        </div>
+      </div>
+      <div class="key-idea"><span class="label">בקצרה</span>
+        <p><strong>NAT</strong> (<span dir="ltr" lang="en">Network Address Translation</span>) הוא המנגנון בנתב שמתרגם בין הכתובות הפרטיות בבית לבין הכתובת הציבורית היחידה בחוץ. בלי NAT, כל מכשיר בבית היה צריך כתובת ציבורית משלו — והכתובות בעולם היו נגמרות מזמן.</p>
+      </div>
+      <h3>איך זה עובד, צעד אחר צעד</h3>
+      <p>נניח שהמחשב שלכם, <code>192.168.1.50</code>, נכנס לאתר. הבקשה מגיעה לנתב, והנתב עושה שלושה דברים: מחליף את כתובת המקור הפרטית בכתובת הציבורית שלו, מצמיד מספר פורט ייחודי, ושומר רישום בטבלת NAT: "הבקשה הזו שייכת למחשב 50". כשהאתר מחזיר תשובה לכתובת הציבורית עם אותו פורט, הנתב בודק בטבלה ומעביר את התשובה למחשב הנכון. כל זה קורה אלפי פעמים בשנייה, לכל המכשירים בבית במקביל.</p>
+      <ol class="flow" aria-label="תרשים זרימה של NAT">
+        <li><b>המחשב בבית</b><span dir="ltr">192.168.1.50:51000</span></li>
+        <li class="arrow" aria-hidden="true">←</li>
+        <li><b>הנתב מתרגם</b><span>שומר רישום בטבלת NAT</span></li>
+        <li class="arrow" aria-hidden="true">←</li>
+        <li><b>האינטרנט רואה</b><span dir="ltr">84.110.x.x:62001</span></li>
+        <li class="arrow" aria-hidden="true">←</li>
+        <li><b>התשובה חוזרת</b><span>הנתב מעביר למחשב הנכון</span></li>
+      </ol>
+      <p>הגרסה הזו, שבה מכשירים רבים חולקים כתובת אחת בעזרת פורטים, נקראת גם <strong>PAT</strong> או NAT Overload — וזה מה שיש כמעט בכל נתב ביתי. בעולם העסקי פוגשים גם NAT אחד־לאחד: כתובת פרטית קבועה של שרת מתורגמת לכתובת ציבורית קבועה משלה.</p>
+      <h3>למה NAT הוא גם שכבת הגנה</h3>
+      <p>מכיוון שכתובות פרטיות לא קיימות באינטרנט, אף אחד מבחוץ לא יכול לפנות ישירות למחשב שלכם. הנתב מעביר פנימה רק תנועה שהיא תשובה לבקשה שיצאה מהבית. חיבור נכנס שלא ביקשתם פשוט נופל. זו לא חומת אש מלאה, אבל זו הגנה משמעותית שהתקבלה "בחינם" יחד עם חיסכון בכתובות.</p>
+      <h3>סוגי NAT ומשחקים</h3>
+      <p>גיימרים מכירים את ההודעות Open / Moderate / Strict NAT בקונסולות. המשמעות: כמה קל למכשירים מבחוץ ליצור חיבור אליכם. NAT פתוח מאפשר חיבור ישיר עם שחקנים אחרים; NAT קפדני (Strict) — בדרך כלל בגלל Double NAT או CGNAT — גורם לבעיות בצ'אט קולי, בהצטרפות למשחקים ובאירוח שרת. הפתרונות: Port Forwarding לפורטים של המשחק, הפעלת UPnP (בזהירות, ראו נושא 5), או בקשת כתובת ציבורית מהספק אם יש CGNAT.</p>
+      <div class="warn"><span class="label">Double NAT — מלכודת נפוצה</span>
+        <p>כשמחברים נתב פרטי אחרי נתב של הספק בלי להגדיר Bridge, נוצר NAT כפול: שתי שכבות תרגום. האינטרנט יעבוד, אבל Port Forwarding יצטרך הגדרה בשני הנתבים, VPN ומשחקים יסבלו, ומכשירים ברשת אחת לא יראו מכשירים בשנייה. הפתרון הנקי: להעביר את ציוד הספק למצב Bridge, או להפוך את הנתב השני ל־Access Point בלבד.</p>
+      </div>
+      <div class="example"><span class="label">מהשטח</span>
+        <p>לקוח עסקי עם מצלמות אבטחה לא הצליח לגשת אליהן מהטלפון מחוץ למשרד. בדיקה מהירה גילתה שה־WAN IP בנתב הוא <code>100.72.x.x</code> — כלומר CGNAT של הספק. שום Port Forwarding לא יעזור במצב כזה. אחרי מעבר לכתובת ציבורית קבועה מהספק, הגישה עבדה מיד.</p>
+      </div>
+    </section>
+
+    <!-- 5 Port Forwarding -->
+    <section class="topic" id="port-forwarding" data-cat="services" data-search="port forwarding פתיחת פורטים הפניית פורט upnp מצלמות שרת משחקים tcp udp">
+      <div class="topic-head">
+        <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/><path d="M5 5v14" stroke-dasharray="3 3"/></svg></div>
+        <div>
+          <h2><span class="en" dir="ltr" lang="en">Port Forwarding</span> — הפניית פורטים</h2>
+          <p class="tagline">פותחים דלת מבוקרת מהאינטרנט למכשיר ספציפי בבית</p>
+        </div>
+      </div>
+      <div class="key-idea"><span class="label">בקצרה</span>
+        <p>בגלל NAT, חיבורים מבחוץ לא מגיעים למכשירים בבית. <strong>Port Forwarding</strong> הוא כלל בנתב שאומר: "כל חיבור שמגיע מבחוץ לפורט מסוים — תעביר למכשיר הזה בכתובת הפרטית הזו". כך מפעילים גישה מבחוץ למצלמות, לשרת ביתי או למשחק.</p>
+      </div>
+      <h3>מה זה פורט בכלל?</h3>
+      <p>אם כתובת IP היא כתובת הבניין, הפורט הוא מספר הדירה. לכל שירות יש פורט מוסכם: גלישה מאובטחת HTTPS בפורט <code>443</code>, גלישה רגילה HTTP בפורט <code>80</code>, גישה מרחוק RDP בפורט <code>3389</code>, מצלמות רבות בפורט <code>554</code> (RTSP) ועוד. כשמישהו מתחבר לכתובת הציבורית שלכם, מספר הפורט אומר לנתב לאיזה שירות הכוונה.</p>
+      <h3>איך מגדירים נכון — צעד אחר צעד</h3>
+      <ol>
+        <li><strong>קובעים כתובת פרטית קבועה למכשיר</strong> — או בהגדרות המכשיר, או כהזמנת DHCP בנתב לפי כתובת MAC (עדיף). אם הכתובת תשתנה, הכלל יפנה למכשיר הלא נכון.</li>
+        <li><strong>מוודאים שיש כתובת ציבורית אמיתית</strong> — לא CGNAT ולא Double NAT (ראו נושאים 2 ו־4).</li>
+        <li><strong>יוצרים כלל בנתב:</strong> פורט חיצוני, פורט פנימי, כתובת המכשיר, ופרוטוקול TCP / UDP / שניהם.</li>
+        <li><strong>בודקים מבחוץ</strong> — מהטלפון על רשת סלולרית (לא מה־Wi-Fi הביתי), או בכלי בדיקת פורטים.</li>
+      </ol>
+      <table>
+        <caption>דוגמאות לכללי הפניית פורטים</caption>
+        <thead><tr><th scope="col">שירות</th><th scope="col">פורט חיצוני</th><th scope="col">מפנה אל</th><th scope="col">פרוטוקול</th></tr></thead>
+        <tbody>
+          <tr><td>מצלמות אבטחה (NVR)</td><td><code>8000</code></td><td><code>192.168.1.60:8000</code></td><td>TCP</td></tr>
+          <tr><td>שרת ביתי / NAS</td><td><code>8443</code></td><td><code>192.168.1.70:443</code></td><td>TCP</td></tr>
+          <tr><td>שרת משחק</td><td><code>25565</code></td><td><code>192.168.1.80:25565</code></td><td>TCP/UDP</td></tr>
+        </tbody>
+      </table>
+      <div class="danger"><span class="label">אזהרת אבטחה חשובה</span>
+        <p>כל פורט פתוח הוא דלת שכל האינטרנט יכול לדפוק עליה — וסורקים אוטומטיים עושים את זה כל הזמן. לעולם אל תפתחו RDP ‏(<code>3389</code>) או ממשקי ניהול ישירות לאינטרנט עם סיסמה חלשה. עדיפויות בטוחות יותר: גישה דרך VPN הביתה (נושא 11), שירותי ענן של יצרן המצלמות, או לפחות סיסמה חזקה ועדכוני קושחה שוטפים. פורט חיצוני "מוזר" במקום הסטנדרטי מקטין רעש, אבל הוא לא תחליף לאבטחה אמיתית.</p>
+      </div>
+      <h3>ומה זה UPnP?</h3>
+      <p>UPnP מאפשר לתוכנות ולקונסולות לפתוח פורטים בנתב באופן אוטומטי, בלי שתיכנסו להגדרות. זה נוח למשחקים, אבל כל תוכנה ברשת — גם זדונית — יכולה לפתוח דלתות בלי לשאול. בבית עם גיימרים רבים משאירים אותו דלוק; בסביבה עסקית או רגישה לאבטחה, מקובל לכבות ולהגדיר כללים ידנית.</p>
+      <div class="example"><span class="label">מהשטח</span>
+        <p>הפורט "פתוח" אבל הגישה לא עובדת? שלוש בדיקות לפי הסדר: האם המכשיר באמת עונה בתוך הבית בכתובת הפרטית? האם הכתובת הציבורית בנתב זהה למה שרואים באתר בדיקת IP? האם חומת האש של המחשב עצמו חוסמת? ברוב המקרים אחת מהשלוש היא התשובה.</p>
+      </div>
+    </section>
+
+    <!-- 6 DMZ -->
+    <section class="topic" id="dmz" data-cat="advanced" data-search="dmz demilitarized zone אזור מפורז שרת חשוף אבטחה חומת אש">
+      <div class="topic-head">
+        <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6l8-3Z"/><path d="M12 8v5M9.5 10.5h5"/></svg></div>
+        <div>
+          <h2><span class="en" dir="ltr" lang="en">DMZ</span> — האזור המפורז</h2>
+          <p class="tagline">אזור ביניים לשרתים שצריכים להיות נגישים מבחוץ, בלי לסכן את הרשת הפנימית</p>
+        </div>
+      </div>
+      <div class="key-idea"><span class="label">בקצרה</span>
+        <p><strong>DMZ</strong> (<span dir="ltr" lang="en">Demilitarized Zone</span>) הוא אזור רשת נפרד בין האינטרנט לרשת הפנימית. שרתים שצריכים לקבל חיבורים מבחוץ — אתר אינטרנט, שרת דואר — יושבים שם. אם תוקף פורץ לשרת ב־DMZ, הוא עדיין לא בתוך הרשת הפנימית עם המחשבים והנתונים הרגישים.</p>
+      </div>
+      <h3>שתי משמעויות שונות לאותו שם</h3>
+      <p>כאן יש בלבול נפוץ שכדאי להכיר. בעולם העסקי, DMZ הוא תכנון רשת מלא: חומת אש עם שלושה אזורים — אינטרנט, DMZ ורשת פנימית — וכללים קפדניים מי רשאי לדבר עם מי. האינטרנט רשאי לפנות לשרת ב־DMZ רק בפורטי השירות, השרת ב־DMZ רשאי לפנות פנימה רק לשרת בסיס הנתונים בפורט אחד, ואף אחד מה־DMZ לא רשאי לפנות למחשבי העובדים.</p>
+      <p>בנתבים ביתיים, "DMZ" הוא משהו אחר לגמרי: הגדרה שמפנה <strong>את כל הפורטים</strong> למכשיר אחד. זה פתרון עצלני לבעיות NAT במשחקים — ומסוכן בהתאם, כי המכשיר חשוף לחלוטין לאינטרנט בלי שום סינון.</p>
+      <ol class="flow" aria-label="תרשים אזורים: אינטרנט, DMZ ורשת פנימית">
+        <li><b>האינטרנט</b><span>לא אמין — כל אחד יכול לפנות</span></li>
+        <li class="arrow" aria-hidden="true">←</li>
+        <li><b>DMZ</b><span>שרת אתר, דואר, שער VPN — חשוף אבל מבודד</span></li>
+        <li class="arrow" aria-hidden="true">←</li>
+        <li><b>רשת פנימית</b><span>מחשבים, קבצים, בסיסי נתונים — מוגנת</span></li>
+      </ol>
+      <h3>מה שמים ב־DMZ?</h3>
+      <ul>
+        <li>שרתי אינטרנט ציבוריים (אתר החברה)</li>
+        <li>שרתי דואר נכנס</li>
+        <li>שערי VPN ושרתי גישה מרחוק</li>
+        <li>שרתי DNS ציבוריים, Reverse Proxy</li>
+      </ul>
+      <h3>מה לא שמים ב־DMZ?</h3>
+      <ul>
+        <li>בסיסי נתונים עם מידע רגיש — הם נשארים בפנים, והשרת ב־DMZ פונה אליהם בפורט אחד מוגדר</li>
+        <li>שרתי קבצים, מחשבי עובדים, מערכות ניהול</li>
+        <li>כל דבר שלא חייב לקבל חיבורים מהאינטרנט</li>
+      </ul>
+      <div class="example"><span class="label">מהשטח</span>
+        <p>חברה קטנה אירחה את אתר האינטרנט שלה על שרת בתוך המשרד, באותה רשת עם מחשבי העובדים. פרצה בתוסף של האתר נתנה לתוקף דריסת רגל בתוך הרשת הפנימית כולה. המעבר לתכנון נכון — האתר ב־DMZ או בענן, הרשת הפנימית סגורה — הוא ההבדל בין "האתר נפרץ" לבין "כל החברה נפרצה".</p>
+      </div>
+      <div class="warn"><span class="label">בבית</span>
+        <p>אם הפעלתם DMZ בנתב הביתי בשביל קונסולת משחקים, ודאו שזה מופנה רק לקונסולה ולא למחשב הראשי, ושקלו אם Port Forwarding ממוקד או UPnP לא מספיקים. DMZ ביתי על מחשב Windows הוא הזמנה פתוחה לסריקות ותקיפות.</p>
+      </div>
+    </section>
+    <!-- 7 DHCP -->
+    <section class="topic" id="dhcp" data-cat="services" data-search="dhcp dora lease חלוקת כתובות אוטומטית שרת reservation הזמנה pool טווח כתובות">
+      <div class="topic-head">
+        <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/><circle cx="7" cy="8" r="1" fill="currentColor"/><circle cx="7" cy="16" r="1" fill="currentColor"/></svg></div>
+        <div>
+          <h2><span class="en" dir="ltr" lang="en">DHCP</span> — חלוקת כתובות אוטומטית</h2>
+          <p class="tagline">השירות שנותן לכל מכשיר כתובת, Gateway ו־DNS בלי שתיגעו בכלום</p>
+        </div>
+      </div>
+      <div class="key-idea"><span class="label">בקצרה</span>
+        <p><strong>DHCP</strong> (<span dir="ltr" lang="en">Dynamic Host Configuration Protocol</span>) הוא השירות שמחלק למכשירים כתובת IP באופן אוטומטי כשהם מתחברים לרשת, יחד עם שאר ההגדרות: Subnet Mask, Gateway ושרתי DNS. בבית, הנתב הוא שרת ה־DHCP. בלעדיו הייתם צריכים להגדיר כל מכשיר ידנית.</p>
+      </div>
+      <h3>תהליך DORA — ארבעה צעדים</h3>
+      <p>כשמכשיר מתחבר לרשת ואין לו כתובת, מתנהל דיאלוג קצר בן ארבעה שלבים, שזוכרים לפי ראשי התיבות DORA:</p>
+      <ol class="flow" aria-label="שלבי תהליך DHCP: Discover, Offer, Request, Acknowledge">
+        <li><b>Discover</b><span>המכשיר צועק לרשת: "יש כאן שרת DHCP?"</span></li>
+        <li class="arrow" aria-hidden="true">←</li>
+        <li><b>Offer</b><span>השרת מציע כתובת פנויה מהטווח שלו</span></li>
+        <li class="arrow" aria-hidden="true">←</li>
+        <li><b>Request</b><span>המכשיר מבקש רשמית את הכתובת שהוצעה</span></li>
+        <li class="arrow" aria-hidden="true">←</li>
+        <li><b>Acknowledge</b><span>השרת מאשר ומוסר את כל ההגדרות</span></li>
+      </ol>
+      <p>הכתובת ניתנת ב"השכרה" (Lease) לזמן מוגבל — בבית בדרך כלל 24 שעות. באמצע התקופה המכשיר מבקש חידוש, ובדרך כלל מקבל את אותה כתובת. מכשיר שנעלם מהרשת לאורך זמן מחזיר את הכתובת למאגר, והיא תינתן למכשיר אחר. זו הסיבה שכתובת פרטית של מחשב יכולה להשתנות מדי פעם.</p>
+      <h3>מושגים שחייבים להכיר</h3>
+      <ul>
+        <li><strong>Pool / טווח חלוקה</strong> — תחום הכתובות שהשרת רשאי לחלק, למשל <code>192.168.1.100</code> עד <code>192.168.1.200</code>. כתובות מחוץ לטווח נשמרות להגדרות ידניות.</li>
+        <li><strong>Reservation / הזמנה</strong> — קישור קבוע בין כתובת MAC של מכשיר לכתובת IP, כך שהוא תמיד מקבל את אותה כתובת. זו הדרך המומלצת למדפסות, מצלמות ושרתים: ניהול מרכזי מהנתב, בלי לגעת במכשיר.</li>
+        <li><strong>כתובת סטטית ידנית</strong> — הגדרה במכשיר עצמו. עובדת, אבל אם הכתובת בתוך טווח ה־DHCP, יום אחד שני מכשירים יקבלו אותה כתובת ותהיה התנגשות.</li>
+        <li><strong>אפשרויות DHCP</strong> — בנוסף לכתובת, השרת מוסר Gateway, שרתי DNS, ולפעמים גם שרת זמן, שם דומיין ועוד.</li>
+      </ul>
+      <div class="danger"><span class="label">התקלה הקלאסית: שני שרתי DHCP</span>
+        <p>נתב שני, נקודת גישה שהוגדרה לא נכון, או שרת שהופעל בטעות — ושני שרתים מחלקים כתובות באותה רשת. מכשירים מקבלים לפעמים כתובת מהשרת הלא נכון, עם Gateway שגוי, והאינטרנט "עובד לסירוגין" בלי דפוס ברור. ברשת אחת צריך להיות שרת DHCP אחד בלבד לכל רשת/VLAN. זו אחת התקלות שהכי מבלבלות, והבדיקה פשוטה: במחשב בעייתי, בודקים מי ה־Gateway והאם הכתובת שייכת לטווח הצפוי.</p>
+      </div>
+      <h3>פקודות שימושיות</h3>
+      <div class="cmd"><pre>ipconfig /release    ← שחרור הכתובת הנוכחית (Windows)
+ipconfig /renew      ← בקשת כתובת חדשה מהשרת
+ipconfig /all        ← כל הפרטים: שרת DHCP, Lease, DNS</pre><button type="button" class="copy-btn" data-copy="ipconfig /renew">העתקה</button></div>
+      <div class="example"><span class="label">מהשטח</span>
+        <p>מחשב מציג כתובת <code>169.254.x.x</code> ואין אינטרנט. זו כתובת חירום שהמחשב בחר לעצמו כי שרת ה־DHCP לא ענה. הסיבות לפי שכיחות: כבל מנותק, Wi-Fi לא מחובר באמת, הנתב תקוע, או טווח הכתובות התמלא. מתחילים מהפיזי, עולים למעלה.</p>
+      </div>
+    </section>
+
+    <!-- 8 DNS -->
+    <section class="topic" id="dns" data-cat="services" data-search="dns domain name system שמות דומיין תרגום שמות 8.8.8.8 1.1.1.1 nslookup רשומות a aaaa cname mx txt">
+      <div class="topic-head">
+        <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></div>
+        <div>
+          <h2><span class="en" dir="ltr" lang="en">DNS</span> — ספר הטלפונים של האינטרנט</h2>
+          <p class="tagline">מתרגם שמות שאנשים זוכרים לכתובות שמחשבים מבינים</p>
+        </div>
+      </div>
+      <div class="key-idea"><span class="label">בקצרה</span>
+        <p><strong>DNS</strong> (<span dir="ltr" lang="en">Domain Name System</span>) מתרגם שמות כמו <code>google.com</code> לכתובות IP כמו <code>142.250.x.x</code>. המחשב לא באמת מתחבר ל"שם" — הוא תמיד מתחבר לכתובת. כש־DNS נופל, האינטרנט עצמו תקין אבל שום אתר לא נפתח בשם, וזה מרגיש בדיוק כמו "אין אינטרנט".</p>
+      </div>
+      <h3>מה קורה כשמקלידים כתובת בדפדפן?</h3>
+      <ol>
+        <li>המחשב בודק קודם בזיכרון המטמון (Cache) שלו ושל הדפדפן — אולי הוא כבר יודע את התשובה.</li>
+        <li>אם לא, הוא שואל את שרת ה־DNS שהוגדר לו — בדרך כלל הנתב, שמעביר הלאה לשרתי הספק או לשרת ציבורי.</li>
+        <li>שרת ה־DNS שואל במעלה ההיררכיה: שרתי שורש, שרתי הדומיין העליון (<code>.com</code>), ולבסוף השרת האחראי על הדומיין עצמו.</li>
+        <li>התשובה חוזרת עם כתובת IP וזמן תוקף (TTL), נשמרת במטמון, והדפדפן מתחבר לכתובת.</li>
+      </ol>
+      <p>כל זה לוקח בדרך כלל עשרות מילישניות. שרת DNS מהיר וקרוב מרגיש כמו אינטרנט מהיר יותר, כי כל אתר מתחיל בשאילתת DNS אחת או יותר.</p>
+      <h3>סוגי רשומות עיקריים</h3>
+      <table>
+        <caption>רשומות DNS שכדאי להכיר</caption>
+        <thead><tr><th scope="col">רשומה</th><th scope="col">תפקיד</th><th scope="col">דוגמה</th></tr></thead>
+        <tbody>
+          <tr><td><code>A</code></td><td>שם ← כתובת IPv4</td><td><code>example.com → 93.184.x.x</code></td></tr>
+          <tr><td><code>AAAA</code></td><td>שם ← כתובת IPv6</td><td><code>example.com → 2606:2800::…</code></td></tr>
+          <tr><td><code>CNAME</code></td><td>שם אחד הוא כינוי לשם אחר</td><td><code>www → example.com</code></td></tr>
+          <tr><td><code>MX</code></td><td>לאן לשלוח דואר של הדומיין</td><td>שרתי הדואר של הארגון</td></tr>
+          <tr><td><code>TXT</code></td><td>טקסט חופשי — אימות בעלות, SPF, DKIM</td><td>רשומות אבטחת דואר</td></tr>
+          <tr><td><code>PTR</code></td><td>כתובת ← שם (חיפוש הפוך)</td><td>בדיקות אמינות של שרתי דואר</td></tr>
+        </tbody>
+      </table>
+      <h3>שרתי DNS ציבוריים מוכרים</h3>
+      <ul>
+        <li><code>8.8.8.8</code> ו־<code>8.8.4.4</code> — Google</li>
+        <li><code>1.1.1.1</code> ו־<code>1.0.0.1</code> — Cloudflare, נחשב מהיר במיוחד</li>
+        <li><code>9.9.9.9</code> — Quad9, עם חסימת דומיינים זדוניים</li>
+      </ul>
+      <p>הגדרת שרת DNS ידנית במחשב או בנתב יכולה לפתור בעיות של שרתי ספק איטיים או לא יציבים. בעסקים עם שרת פנימי (למשל Active Directory), חובה להשתמש בשרת ה־DNS הפנימי — אחרת שמות של שרתים פנימיים לא יתורגמו.</p>
+      <h3>אבחון תקלות DNS</h3>
+      <div class="cmd"><pre>ping 8.8.8.8          ← אם עונה, האינטרנט תקין
+ping google.com       ← אם זה נכשל והקודם הצליח: בעיית DNS
+nslookup google.com   ← מה שרת ה-DNS מחזיר
+ipconfig /flushdns    ← ניקוי מטמון DNS במחשב</pre><button type="button" class="copy-btn" data-copy="nslookup google.com">העתקה</button></div>
+      <div class="example"><span class="label">מהשטח</span>
+        <p>"הוואטסאפ עובד אבל אתרים לא נפתחים" — סימן קלאסי לבעיית DNS: אפליקציות שכבר מחוברות ממשיכות לעבוד, אבל חיבורים חדשים שצריכים תרגום שם נכשלים. החלפת שרת DNS ל־<code>8.8.8.8</code> היא בדיקה של דקה שמאשרת או שוללת את הכיוון.</p>
+      </div>
+      <div class="warn"><span class="label">DNS מאובטח</span>
+        <p>שאילתות DNS רגילות אינן מוצפנות — הספק וכל מי שבדרך רואים לאילו אתרים אתם פונים (גם אם התוכן עצמו מוצפן ב־HTTPS). פרוטוקולים חדשים כמו DoH ו־DoT מצפינים את השאילתות, ודפדפנים מודרניים מפעילים אותם כברירת מחדל מול שרתים תומכים.</p>
+      </div>
+    </section>
+
+    <!-- 9 Routing -->
+    <section class="topic" id="routing" data-cat="services" data-search="routing ניתוב טבלת ניתוב static route default route hop tracert traceroute ospf bgp">
+      <div class="topic-head">
+        <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M6 16V9a3 3 0 0 1 3-3h6M9 19h6a3 3 0 0 0 3-3v-3" stroke-dasharray="4 3"/></svg></div>
+        <div>
+          <h2><span class="en" dir="ltr" lang="en">Routing</span> — ניתוב בין רשתות</h2>
+          <p class="tagline">איך מידע מוצא את הדרך מהבית שלכם לשרת בצד השני של העולם</p>
+        </div>
+      </div>
+      <div class="key-idea"><span class="label">בקצרה</span>
+        <p><strong>Routing</strong> הוא התהליך שבו נתבים מחליטים לאן להעביר כל חבילת מידע כדי שתגיע ליעדה. כל נתב מכיר רק את "הצעד הבא" — הוא לא צריך לדעת את כל הדרך, רק למי למסור הלאה. שרשרת של החלטות קטנות כאלה מעבירה מידע מסביב לעולם.</p>
+      </div>
+      <h3>טבלת הניתוב</h3>
+      <p>לכל נתב — וגם לכל מחשב — יש טבלת ניתוב: רשימת יעדים והצעד הבא לכל אחד. בבית הטבלה פשוטה מאוד: הרשת המקומית נמצאת כאן, וכל השאר — ל־Gateway. זהו <strong>Default Route</strong>, שנכתב <code>0.0.0.0/0</code>: "כל יעד שלא מופיע בטבלה, שלח לנתב".</p>
+      <table>
+        <caption>דוגמה לטבלת ניתוב של מחשב ביתי</caption>
+        <thead><tr><th scope="col">יעד</th><th scope="col">הצעד הבא</th><th scope="col">משמעות</th></tr></thead>
+        <tbody>
+          <tr><td><code>192.168.1.0/24</code></td><td>ישירות</td><td>הרשת המקומית — שולחים למכשיר עצמו</td></tr>
+          <tr><td><code>0.0.0.0/0</code></td><td><code>192.168.1.1</code></td><td>כל השאר — דרך הנתב החוצה</td></tr>
+        </tbody>
+      </table>
+      <p>ככל שעולים במעלה הרשת, הטבלאות גדלות: נתבי הספק מכירים אלפי יעדים, ונתבי הליבה של האינטרנט מחזיקים מאות אלפי מסלולים שמתעדכנים כל הזמן בפרוטוקול BGP — "שפת הניתוב" של האינטרנט העולמי. בתוך ארגונים גדולים משתמשים בפרוטוקולים כמו OSPF כדי שנתבים יחלקו ביניהם מידע וימצאו דרכים חלופיות אוטומטית כשקו נופל.</p>
+      <h3>ניתוב סטטי מול דינמי</h3>
+      <ul>
+        <li><strong>Static Route</strong> — מסלול שהוגדר ידנית: "לרשת של הסניף בחיפה מגיעים דרך הנתב הזה". פשוט וצפוי, מתאים לרשתות קטנות וקבועות, אבל לא מסתגל לתקלות.</li>
+        <li><strong>ניתוב דינמי</strong> — פרוטוקול שמגלה מסלולים ומעדכן אותם אוטומטית. הכרחי ברשתות גדולות עם גיבויים וקווים מרובים.</li>
+      </ul>
+      <h3>רואים את הדרך: tracert</h3>
+      <p>הפקודה <code>tracert</code> ב־Windows (או <code>traceroute</code> בלינוקס) מציגה כל נתב בדרך ליעד — כל "קפיצה" (Hop) — ואת הזמן שלקח להגיע אליה. זו הדרך לראות איפה בדיוק חיבור נתקע או מתעכב: בבית, אצל הספק, או רחוק בעולם.</p>
+      <div class="cmd"><pre>tracert google.com
+route print        ← טבלת הניתוב של המחשב (Windows)</pre><button type="button" class="copy-btn" data-copy="tracert google.com">העתקה</button></div>
+      <div class="example"><span class="label">מהשטח</span>
+        <p>משרד עם שני קווי אינטרנט ונתב שמאזן ביניהם: חצי מהעובדים התלוננו שאתר הבנק "זורק אותם החוצה" כל כמה דקות. הסיבה: חיבורים יצאו פעם מקו אחד ופעם מהשני, והבנק ראה כתובת ציבורית מתחלפת וניתק את ההפעלה. הפתרון: כלל ניתוב שמקבע תנועה לאתרים רגישים לקו אחד. ניתוב טוב הוא לא רק "להגיע" — אלא להגיע בעקביות.</p>
+      </div>
+      <div class="warn"><span class="label">שימו לב</span>
+        <p>מסלול חסר הוא תקלה שקטה: התנועה יוצאת ולא חוזרת, כי הצד השני לא מכיר דרך חזרה. כשמקימים חיבור בין שתי רשתות (VPN, סניפים), תמיד מגדירים מסלולים בשני הכיוונים ובודקים עם ping לשני הצדדים.</p>
+      </div>
+    </section>
+    <!-- 10 VLAN -->
+    <section class="topic" id="vlan" data-cat="advanced" data-search="vlan virtual lan רשת וירטואלית הפרדה tagging trunk 802.1q switch מתג אורחים מצלמות">
+      <div class="topic-head">
+        <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg></div>
+        <div>
+          <h2><span class="en" dir="ltr" lang="en">VLAN</span> — רשתות וירטואליות נפרדות</h2>
+          <p class="tagline">מפרידים רשת אחת לכמה רשתות מבודדות, על אותם כבלים ומתגים</p>
+        </div>
+      </div>
+      <div class="key-idea"><span class="label">בקצרה</span>
+        <p><strong>VLAN</strong> (<span dir="ltr" lang="en">Virtual LAN</span>) מאפשר לחלק רשת פיזית אחת לכמה רשתות לוגיות מבודדות. מחשבי העובדים, המצלמות, הטלפונים והאורחים יכולים לשבת על אותו מתג — אבל לא לראות זה את זה, כאילו היו ברשתות נפרדות לגמרי.</p>
+      </div>
+      <h3>למה להפריד?</h3>
+      <ul>
+        <li><strong>אבטחה</strong> — מצלמת אבטחה זולה עם פרצה לא יכולה לגשת למחשבי העובדים. אורח ב־Wi-Fi לא רואה את המדפסת והשרת.</li>
+        <li><strong>סדר וניהול</strong> — לכל קבוצה טווח כתובות משלה וכללים משלה בחומת האש.</li>
+        <li><strong>ביצועים</strong> — תנועת Broadcast של קבוצה אחת לא מציפה את כל הרשת.</li>
+        <li><strong>דרישות תקן</strong> — הפרדת רשת תשלומים, רשת אורחים במלון, וכדומה.</li>
+      </ul>
+      <h3>איך זה עובד?</h3>
+      <p>כל VLAN מזוהה במספר בין 1 ל־4094. במתג מנוהל (Managed Switch) מגדירים לאיזה VLAN שייך כל פורט: פורטים 1–10 לעובדים (VLAN 10), פורטים 11–14 למצלמות (VLAN 20), וכן הלאה. כשחבילה עוברת בין מתגים על כבל משותף, מוסיפים לה "תגית" (Tag) לפי תקן 802.1Q שמציינת לאיזה VLAN היא שייכת — כבל כזה נקרא <strong>Trunk</strong>, והוא נושא כמה VLANים במקביל. פורט שמחובר למכשיר קצה רגיל נקרא <strong>Access</strong> ושייך ל־VLAN אחד בלבד.</p>
+      <table>
+        <caption>דוגמה לחלוקת VLAN במשרד קטן</caption>
+        <thead><tr><th scope="col">VLAN</th><th scope="col">ייעוד</th><th scope="col">טווח כתובות</th><th scope="col">מי רשאי לגשת</th></tr></thead>
+        <tbody>
+          <tr><td><code>10</code></td><td>מחשבי עובדים</td><td><code>192.168.10.0/24</code></td><td>אינטרנט + שרתים</td></tr>
+          <tr><td><code>20</code></td><td>מצלמות אבטחה</td><td><code>192.168.20.0/24</code></td><td>רק שרת ההקלטה</td></tr>
+          <tr><td><code>30</code></td><td>טלפוני IP</td><td><code>192.168.30.0/24</code></td><td>מרכזייה + אינטרנט</td></tr>
+          <tr><td><code>40</code></td><td>אורחים Wi-Fi</td><td><code>192.168.40.0/24</code></td><td>אינטרנט בלבד</td></tr>
+        </tbody>
+      </table>
+      <p>בין ה־VLANים אין תקשורת ישירה. כדי שמחשב עובדים יגיע למדפסת ב־VLAN אחר, התנועה עוברת דרך נתב או חומת אש שמבצעים ניתוב בין הרשתות — ושם בדיוק קובעים כללים: מי רשאי להגיע למה, באיזה פורט. כל VLAN מקבל גם שירות DHCP משלו, בדרך כלל מהנתב או מחומת האש.</p>
+      <div class="example"><span class="label">מהשטח</span>
+        <p>בבית חכם מתקדם שמים את כל מכשירי ה־IoT — מנורות, מזגנים, טלוויזיות — ב־VLAN נפרד עם גישה לאינטרנט בלבד. גם אם מכשיר אחד נפרץ, הוא לא יכול לסרוק את המחשבים והטלפונים של בני הבית. זו אחת ההמלצות החזקות ביותר לאבטחת בית חכם, ונתבים מתקדמים תומכים בה גם בלי ציוד עסקי.</p>
+      </div>
+      <div class="warn"><span class="label">דרישות ציוד</span>
+        <p>VLAN דורש מתג מנוהל ונתב/חומת אש שתומכים בכך. מתג "טיפש" רגיל לא מבין תגיות ויערבב הכול. לפני פרויקט VLAN בודקים שכל הציוד בשרשרת תומך ב־802.1Q.</p>
+      </div>
+    </section>
+
+    <!-- 11 VPN -->
+    <section class="topic" id="vpn" data-cat="advanced" data-search="vpn virtual private network מנהרה מוצפנת site to site remote access wireguard openvpn ipsec עבודה מהבית">
+      <div class="topic-head">
+        <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg></div>
+        <div>
+          <h2><span class="en" dir="ltr" lang="en">VPN</span> — מנהרה מוצפנת מעל האינטרנט</h2>
+          <p class="tagline">חיבור פרטי ובטוח דרך רשת ציבורית</p>
+        </div>
+      </div>
+      <div class="key-idea"><span class="label">בקצרה</span>
+        <p><strong>VPN</strong> (<span dir="ltr" lang="en">Virtual Private Network</span>) יוצר מנהרה מוצפנת מעל האינטרנט. מי שצופה בתנועה מבחוץ רואה רק מידע מוצפן שעובר בין שתי נקודות — לא את התוכן ולא את היעד האמיתי. יש שני שימושים עיקריים: חיבור סניפים זה לזה, וגישה מרחוק של עובד לרשת הארגון.</p>
+      </div>
+      <h3>שני סוגי VPN עיקריים</h3>
+      <table>
+        <caption>השוואה בין סוגי VPN</caption>
+        <thead><tr><th scope="col">סוג</th><th scope="col">מה מחבר</th><th scope="col">דוגמה</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Site-to-Site</th><td>רשת שלמה לרשת שלמה, דרך הנתבים/חומות האש</td><td>משרד ראשי וסניף עובדים כרשת אחת</td></tr>
+          <tr><th scope="row">Remote Access</th><td>מחשב או טלפון בודד לרשת הארגון</td><td>עובד מהבית ניגש לשרת הקבצים</td></tr>
+        </tbody>
+      </table>
+      <p>יש גם שירותי VPN מסחריים לצרכנים — הם מעבירים את הגלישה שלכם דרך שרת במדינה אחרת, לפרטיות מול הספק או לגישה לתוכן לפי מיקום. העיקרון הטכנולוגי זהה, המטרה שונה: לא חיבור לרשת פרטית שלכם, אלא יציאה לאינטרנט ממקום אחר.</p>
+      <h3>פרוטוקולים מוכרים</h3>
+      <ul>
+        <li><strong>WireGuard</strong> — מודרני, מהיר ופשוט. הבחירה המועדפת כיום לרוב השימושים, כולל חיבור הביתה מהטלפון.</li>
+        <li><strong>OpenVPN</strong> — ותיק, אמין ונתמך בכל מקום. איטי יותר מ־WireGuard אבל גמיש מאוד.</li>
+        <li><strong>IPsec / IKEv2</strong> — הסטנדרט בעולם העסקי לחיבורי Site-to-Site בין חומות אש של יצרנים שונים.</li>
+        <li><strong>SSL VPN</strong> — גישה דרך הדפדפן או לקוח ייעודי, נפוץ בחומות אש עסקיות.</li>
+      </ul>
+      <h3>Split Tunnel מול Full Tunnel</h3>
+      <p>כשעובד מחובר ב־VPN לארגון, אפשר להעביר דרך המנהרה רק תנועה לשרתי הארגון, והגלישה הרגילה תצא ישירות מהבית — זה <strong>Split Tunnel</strong>, מהיר וחוסך עומס. ב־<strong>Full Tunnel</strong> כל התנועה עוברת דרך הארגון, כולל גלישה רגילה — יותר שליטה ובקרה, אבל איטי יותר. הארגון קובע לפי מדיניות האבטחה שלו.</p>
+      <div class="example"><span class="label">מהשטח</span>
+        <p>במקום לפתוח פורטים למצלמות ולשרת הביתי, מתקינים שרת WireGuard על הנתב הביתי. מהטלפון בחוץ מתחברים ב־VPN, ופתאום הטלפון "נמצא בבית": ניגשים למצלמות, לקבצים ולממשק הנתב בכתובות הפרטיות, בלי שום פורט חשוף לאינטרנט. זו הדרך הבטוחה והמומלצת לגישה הביתה מבחוץ.</p>
+      </div>
+      <div class="warn"><span class="label">מה VPN לא עושה</span>
+        <p>VPN מצפין את הדרך, לא את היעד. הוא לא מגן מפני אתר זדוני, דיוג או סיסמה שנגנבה, ולא הופך אתכם ל"אנונימיים" — האתרים עדיין רואים את החשבון שלכם כשאתם מחוברים אליו. בשירות מסחרי, האמון פשוט עובר מהספק לחברת ה־VPN.</p>
+      </div>
+    </section>
+
+    <!-- 12 IPv4 IPv6 -->
+    <section class="topic" id="ipv4-ipv6" data-cat="basics" data-search="ipv4 ipv6 כתובות 128 ביט dual stack מעבר כתובת ארוכה">
+      <div class="topic-head">
+        <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg></div>
+        <div>
+          <h2><span class="en" dir="ltr" lang="en">IPv4</span> ו־<span class="en" dir="ltr" lang="en">IPv6</span></h2>
+          <p class="tagline">הכתובות הישנות שאזלו, והכתובות החדשות שלא יאזלו לעולם</p>
+        </div>
+      </div>
+      <div class="key-idea"><span class="label">בקצרה</span>
+        <p><strong>IPv4</strong> היא שיטת הכתובות המוכרת — ארבעה מספרים כמו <code>192.168.1.50</code> — עם כ־4.3 מיליארד כתובות בלבד, שכבר אזלו. <strong>IPv6</strong> היא המחליפה, עם כתובות ארוכות בהקסדצימלי וכמות כתובות אסטרונומית. כיום רוב הרשתות מריצות את שתיהן במקביל (Dual Stack).</p>
+      </div>
+      <table>
+        <caption>השוואה בין IPv4 ל־IPv6</caption>
+        <thead><tr><th scope="col">מאפיין</th><th scope="col">IPv4</th><th scope="col">IPv6</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">אורך כתובת</th><td>32 ביט</td><td>128 ביט</td></tr>
+          <tr><th scope="row">מראה</th><td><code>192.168.1.50</code></td><td><code>2001:db8:85a3::8a2e:370:7334</code></td></tr>
+          <tr><th scope="row">מספר כתובות</th><td>כ־4.3 מיליארד</td><td>כ־340 טריליון־טריליון־טריליון</td></tr>
+          <tr><th scope="row">חלוקת כתובות</th><td>DHCP או ידנית</td><td>אוטומטית (SLAAC) או DHCPv6</td></tr>
+          <tr><th scope="row">NAT</th><td>כמעט תמיד</td><td>בדרך כלל לא נדרש — כל מכשיר מקבל כתובת ציבורית</td></tr>
+          <tr><th scope="row">שנת לידה</th><td>1981</td><td>1998</td></tr>
+        </tbody>
+      </table>
+      <h3>למה המעבר לוקח כל כך הרבה זמן?</h3>
+      <p>IPv4 ו־IPv6 אינן תואמות זו לזו — מכשיר שמדבר רק IPv4 לא יכול לדבר ישירות עם שרת שמדבר רק IPv6. לכן המעבר נעשה בהדרגה: ספקים ושירותי ענק (Google, Facebook, YouTube) תומכים בשתיהן כבר שנים, וחלק גדול מהתנועה העולמית כבר עובר ב־IPv6. בישראל התמיכה אצל הספקים חלקית ומשתפרת בהדרגה.</p>
+      <p>NAT ו־CGNAT הם בדיוק "הפלסטרים" שהאריכו את חיי IPv4: במקום כתובת ציבורית לכל מכשיר, חולקים כתובת אחת בין רבים. ב־IPv6 אין צורך בזה — כל מכשיר מקבל כתובת ציבורית ייחודית משלו, וההגנה על הרשת נעשית בחומת אש שחוסמת חיבורים נכנסים לא רצויים, במקום להסתמך על NAT.</p>
+      <h3>כתובות IPv6 שכדאי לזהות</h3>
+      <ul>
+        <li><code>::1</code> — המחשב עצמו (מקביל ל־<code>127.0.0.1</code>)</li>
+        <li><code>fe80::…</code> — כתובת מקומית לקישור בלבד, קיימת בכל מכשיר</li>
+        <li><code>2001:…</code> / <code>2a00:…</code> — כתובות ציבוריות גלובליות</li>
+        <li><code>fd00::…</code> — כתובות פרטיות מקומיות (ULA), המקבילה ל־<code>192.168</code></li>
+      </ul>
+      <div class="example"><span class="label">מהשטח</span>
+        <p>אתר "לא נטען" אצל לקוח, אבל אצל כולם עובד. בדיקה גילתה שהמחשב קיבל כתובת IPv6 אבל החיבור של הספק לא ניתב IPv6 כראוי — הדפדפן ניסה קודם IPv6, נתקע, ורק אחרי זמן־קצב ארוך עבר ל־IPv4. עדכון קושחת הנתב או כיבוי IPv6 זמני בצד ה־WAN פתרו את הבעיה. תקלות "חצי־IPv6" הן מהמבלבלות ביותר, כי הכול נראה תקין בבדיקות רגילות.</p>
+      </div>
+    </section>
+    <!-- 13 Troubleshooting -->
+    <section class="topic" id="troubleshooting" data-cat="trouble" data-search="תקלות פתרון בעיות אין אינטרנט איטי wifi ניתוקים אבחון troubleshooting ping לא עובד">
+      <div class="topic-head">
+        <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg></div>
+        <div>
+          <h2>תקלות נפוצות ופתרון צעד אחר צעד</h2>
+          <p class="tagline">שיטת אבחון מסודרת — מהכבל ועד ה־DNS</p>
+        </div>
+      </div>
+      <div class="key-idea"><span class="label">העיקרון</span>
+        <p>אבחון טוב הולך <strong>מלמטה למעלה</strong>: קודם החיבור הפיזי, אחר כך הכתובת, אחר כך ה־Gateway, אחר כך האינטרנט, ולבסוף ה־DNS. בכל שלב שואלים שאלה אחת עם תשובה ברורה. ככה מוצאים את התקלה במקום לנחש ולהפעיל הכול מחדש בתקווה.</p>
+      </div>
+      <h3>רצף הבדיקות הבסיסי</h3>
+      <ol class="checklist">
+        <li><span class="mark" aria-hidden="true">1</span><span><strong>פיזי:</strong> נוריות בנתב ובמודם דולקות? כבל מחובר ויושב טוב? ב־Wi-Fi — מחוברים לרשת הנכונה, לא לרשת של השכן?</span></li>
+        <li><span class="mark" aria-hidden="true">2</span><span><strong>כתובת:</strong> <code>ipconfig</code> — יש כתובת תקינה מהטווח הצפוי? כתובת <code>169.254</code> אומרת שלא התקבלה כתובת מ־DHCP.</span></li>
+        <li><span class="mark" aria-hidden="true">3</span><span><strong>Gateway:</strong> <code>ping 192.168.1.1</code> — אם אין תשובה, הבעיה מקומית: כבל, Wi-Fi או הנתב.</span></li>
+        <li><span class="mark" aria-hidden="true">4</span><span><strong>אינטרנט:</strong> <code>ping 8.8.8.8</code> — אם ה־Gateway עונה וזה לא, הבעיה בחיבור הספק (WAN).</span></li>
+        <li><span class="mark" aria-hidden="true">5</span><span><strong>DNS:</strong> <code>ping google.com</code> — אם כתובת מספרית עובדת ושם לא, הבעיה ב־DNS.</span></li>
+      </ol>
+
+      <h3>תקלה: אין אינטרנט בכלל</h3>
+      <ul>
+        <li>בודקים אם התקלה בכל המכשירים או רק באחד. מכשיר אחד — הבעיה בו. כולם — נתב או ספק.</li>
+        <li>מפעילים מחדש בסדר הנכון: מכבים מודם ונתב, מחכים 30 שניות, מדליקים מודם, מחכים שיתייצב, אז נתב.</li>
+        <li>נכנסים לממשק הנתב ובודקים סטטוס WAN: יש כתובת ציבורית? החיבור "מחובר" או "מנותק"?</li>
+        <li>מחברים מחשב בכבל ישירות לנתב — אם עובד בכבל ולא ב־Wi-Fi, הבעיה אלחוטית.</li>
+        <li>אם ה־WAN מנותק והנוריות חריגות — זו תקלת ספק או תשתית. מתקשרים לספק עם הממצאים.</li>
+      </ul>
+
+      <h3>תקלה: אינטרנט איטי</h3>
+      <ul>
+        <li>מודדים מהירות בכבל, לא ב־Wi-Fi, כדי להפריד בין בעיית חבילה לבעיית קליטה.</li>
+        <li>בודקים מי צורך רוחב פס: גיבוי ענן, עדכוני מערכת, שידור חי מהמצלמות. בנתבים רבים יש מסך תעבורה לפי מכשיר.</li>
+        <li>ב־Wi-Fi: מרחק מהנתב, קירות בטון, ורשתות שכנים על אותו ערוץ. מעבר ל־5GHz או ל־6GHz בקרבת הנתב, ו־2.4GHz למרחק.</li>
+        <li>בודקים מהירות העלאה (Upload) — חבילה עם העלאה נמוכה מרגישה "תקועה" בשיחות וידאו ובגיבויים, גם אם ההורדה מהירה.</li>
+        <li>אם האיטיות רק בשעות הערב — עומס אצל הספק או באזור. מתעדים מדידות ופונים לספק.</li>
+      </ul>
+
+      <h3>תקלה: ניתוקים חוזרים</h3>
+      <ul>
+        <li>ניתוקים של כל הבית בבת אחת — נתב שמתחמם או קורס, ספק כוח חלש, או קו לא יציב. בודקים יומן אירועים (Log) בנתב.</li>
+        <li>ניתוקי Wi-Fi בלבד — הפרעות, ערוץ עמוס, או מעבר אוטומטי בין 2.4 ל־5GHz (Band Steering). לפעמים הפרדת שמות רשת פותרת.</li>
+        <li>מכשיר אחד מתנתק — מנהל חשמל שמכבה את כרטיס הרשת, דרייבר ישן, או קליטה גבולית.</li>
+        <li>עדכון קושחה (Firmware) לנתב פותר לא מעט תקלות יציבות — וגם סוגר פרצות אבטחה.</li>
+      </ul>
+
+      <h3>תקלה: מכשירים בבית לא רואים זה את זה</h3>
+      <ul>
+        <li>האם הם באותה רשת? רשת אורחים מבודדת בכוונה מהרשת הראשית.</li>
+        <li>האם יש Double NAT — שני נתבים שיוצרים שתי רשתות נפרדות?</li>
+        <li>האם מופעל "בידוד לקוחות" (AP/Client Isolation) ב־Wi-Fi?</li>
+        <li>האם חומת האש של המחשב חוסמת שיתוף קבצים או הדפסה? פרופיל רשת "ציבורית" ב־Windows חוסם גילוי מכשירים.</li>
+      </ul>
+
+      <h3>תקלה: פתיחת פורט לא עובדת</h3>
+      <ol>
+        <li>המכשיר עונה בתוך הבית בכתובת הפרטית והפורט הנכונים?</li>
+        <li>הכתובת הפרטית קבועה (Reservation) ולא השתנתה?</li>
+        <li>כתובת ה־WAN בנתב זהה לכתובת שרואים באתר בדיקת IP? אם לא — CGNAT או Double NAT.</li>
+        <li>הפרוטוקול נכון — TCP, UDP או שניהם?</li>
+        <li>בודקים מבחוץ באמת: טלפון על סלולר, לא על ה־Wi-Fi הביתי.</li>
+      </ol>
+
+      <table>
+        <caption>טבלת אבחון מהירה לפי תסמין</caption>
+        <thead><tr><th scope="col">תסמין</th><th scope="col">חשוד עיקרי</th><th scope="col">בדיקה ראשונה</th></tr></thead>
+        <tbody>
+          <tr><td>כתובת <code>169.254.x.x</code></td><td>DHCP לא ענה</td><td>כבל / Wi-Fi, הפעלה מחדש של הנתב</td></tr>
+          <tr><td>אתרים לא נפתחים, וואטסאפ עובד</td><td>DNS</td><td><code>ping 8.8.8.8</code> מול <code>ping google.com</code></td></tr>
+          <tr><td>עובד בכבל, לא ב־Wi-Fi</td><td>קליטה / הפרעות</td><td>קרבה לנתב, ערוץ, 5GHz</td></tr>
+          <tr><td>איטי רק בערב</td><td>עומס ספק</td><td>מדידות מתועדות בשעות שונות</td></tr>
+          <tr><td>משחק מראה Strict NAT</td><td>Double NAT / CGNAT</td><td>השוואת WAN IP לכתובת חיצונית</td></tr>
+          <tr><td>מדפסת "נעלמה"</td><td>כתובת השתנתה</td><td>הזמנת DHCP קבועה למדפסת</td></tr>
+          <tr><td>אין אינטרנט, LAN עובד</td><td>WAN / ספק</td><td>סטטוס WAN בממשק הנתב</td></tr>
+        </tbody>
+      </table>
+      <div class="warn"><span class="label">לפני שמתקשרים לספק</span>
+        <p>הכינו: האם התקלה בכל המכשירים, מה נוריות המודם מראות, מתי התחילה, ומה כבר ניסיתם. מידע מדויק מקצר את השיחה ומונע את סבב "תפעילו מחדש" המיותר.</p>
+      </div>
+    </section>
+
+    <!-- 14 Tools -->
+    <section class="topic" id="tools" data-cat="trouble" data-search="כלים בודק כתובת ip מונחון מילון מושגים mac mtu ping latency jitter bandwidth">
+      <div class="topic-head">
+        <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></div>
+        <div>
+          <h2>כלים מהירים ומונחון</h2>
+          <p class="tagline">בודק כתובות, מאתר תקלות לפי תסמין, ומילון מושגים קצר</p>
+        </div>
+      </div>
+
+      <div class="tool-grid">
+        <div class="tool">
+          <h3>בודק כתובת IP</h3>
+          <p>הזינו כתובת IPv4 וגלו מיד אם היא פרטית, ציבורית או מיוחדת.</p>
+          <label for="ip-input">כתובת IP לבדיקה</label>
+          <input id="ip-input" type="text" inputmode="decimal" placeholder="192.168.1.50" autocomplete="off" dir="ltr">
+          <button type="button" class="go" id="ip-check">בדיקת הכתובת</button>
+          <div class="tool-output" id="ip-output" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="tool">
+          <h3>מה התקלה שלי?</h3>
+          <p>בחרו את התסמין שהכי מתאים, וקבלו כיוון בדיקה ראשון.</p>
+          <label for="symptom">בחירת תסמין</label>
+          <select id="symptom">
+            <option value="">— בחרו תסמין —</option>
+            <option value="no-net">אין אינטרנט בכלל בכל המכשירים</option>
+            <option value="one-device">רק מכשיר אחד בלי אינטרנט</option>
+            <option value="slow">האינטרנט איטי</option>
+            <option value="drops">ניתוקים חוזרים</option>
+            <option value="dns">אפליקציות עובדות, אתרים לא נפתחים</option>
+            <option value="port">פתחתי פורט וזה לא עובד מבחוץ</option>
+            <option value="invisible">מכשירים בבית לא רואים זה את זה</option>
+            <option value="nat">המשחק מראה Strict NAT</option>
+          </select>
+          <div class="tool-output" id="symptom-output" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <h3>מונחון קצר</h3>
+      <table>
+        <caption>מושגי רשת בסיסיים</caption>
+        <thead><tr><th scope="col">מושג</th><th scope="col">הסבר במשפט</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">MAC Address</th><td>מזהה חומרה ייחודי של כרטיס רשת, למשל <code>AA:BB:CC:11:22:33</code>. עובד בתוך הרשת המקומית בלבד.</td></tr>
+          <tr><th scope="row">Switch (מתג)</th><td>מחבר מכשירים בכבל בתוך ה־LAN ומעביר תנועה רק ליעד הנכון.</td></tr>
+          <tr><th scope="row">Access Point</th><td>נקודת גישה שמרחיבה Wi-Fi לרשת קיימת, בלי ליצור רשת חדשה.</td></tr>
+          <tr><th scope="row">Mesh</th><td>כמה נקודות Wi-Fi שעובדות כרשת אחת ומעבירות מכשירים ביניהן בצורה חלקה.</td></tr>
+          <tr><th scope="row">Bandwidth</th><td>רוחב פס — כמות המידע המרבית ליחידת זמן, נמדד במגה־ביט לשנייה.</td></tr>
+          <tr><th scope="row">Latency / Ping</th><td>זמן התגובה — כמה זמן לוקח לחבילה להגיע ולחזור, במילישניות. חשוב למשחקים ושיחות.</td></tr>
+          <tr><th scope="row">Jitter</th><td>אי־יציבות בזמן התגובה. Jitter גבוה גורם לקיטועים בשיחות וידאו.</td></tr>
+          <tr><th scope="row">Packet Loss</th><td>אובדן חבילות בדרך. אפילו אחוזים בודדים מורגשים מאוד בשיחות ובמשחקים.</td></tr>
+          <tr><th scope="row">MTU</th><td>גודל החבילה המרבי. ערך שגוי גורם לתקלות מוזרות — אתרים מסוימים נתקעים, אחרים עובדים.</td></tr>
+          <tr><th scope="row">Firewall</th><td>חומת אש — מסננת תנועה לפי כללים: מה מותר, מה חסום, מאיפה ולאן.</td></tr>
+          <tr><th scope="row">ISP</th><td>ספק שירותי האינטרנט — החברה שמחברת אתכם לאינטרנט.</td></tr>
+          <tr><th scope="row">Firmware</th><td>התוכנה הפנימית של הנתב. עדכון שוטף = יציבות ואבטחה.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>פקודות בדיקה — גיליון מהיר</h3>
+      <div class="cmd"><pre>ipconfig /all          פרטי חיבור מלאים (Windows)
+ping 192.168.1.1       בדיקת Gateway
+ping 8.8.8.8           בדיקת אינטרנט בלי DNS
+ping google.com        בדיקת DNS
+tracert google.com     מעקב אחר הדרך ליעד
+nslookup google.com    שאילתת DNS ידנית
+arp -a                 מכשירים שהמחשב ראה ברשת</pre><button type="button" class="copy-btn" data-copy="ipconfig /all">העתקה</button></div>
+    </section>
+
+    <div class="empty-state" id="empty-state">
+      <h2>לא נמצאו נושאים מתאימים</h2>
+      <p>נסו מילה אחרת — למשל NAT, DNS, פורט, תקלה — או נקו את החיפוש והסינון.</p>
+      <button type="button" id="reset-all">הצגת כל הנושאים</button>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p class="credit"><span dir="ltr" lang="en">Created by Liviu Holivia</span></p>
+    <h2>הצהרת נגישות</h2>
+    <p>המדריך נבנה בהתאם לדרישות תקן ישראלי ת"י 5568 ברמת AA: מבנה כותרות מסודר, ניווט מלא במקלדת עם סימון מיקוד ברור, ניגודיות צבעים תקינה, תוויות לכל שדה וכפתור, תמיכה בקוראי מסך, כבוד להעדפת הפחתת תנועה, ותצוגה מותאמת להגדלת טקסט ולמסכים צרים. אם נתקלתם בקושי בנגישות, נשמח לדעת ולתקן.</p>
+    <p>המידע במדריך הוא ללמידה ולהבנה כללית. לפני שינוי הגדרות ברשת עסקית או פתיחת גישה מהאינטרנט, מומלץ לגבות את הגדרות הנתב ולוודא הבנה מלאה של ההשלכות על האבטחה.</p>
+  </div>
+</footer>
+
+<button type="button" class="to-top" id="to-top" aria-label="חזרה לראש העמוד">↑</button>
+
+<script>
+(function(){
+  "use strict";
+  var topics = Array.prototype.slice.call(document.querySelectorAll(".topic"));
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll("[data-toc]"));
+  var searchInput = document.getElementById("search");
+  var clearBtn = document.getElementById("clear-search");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var resultsLine = document.getElementById("results-line");
+  var emptyState = document.getElementById("empty-state");
+  var activeFilter = "all";
+
+  function normalize(s){
+    return (s || "").toLowerCase().replace(/[\u0591-\u05C7]/g,"").trim();
+  }
+  // Precompute searchable text per topic
+  topics.forEach(function(t){
+    t._searchText = normalize((t.getAttribute("data-search") || "") + " " + t.textContent);
+  });
+
+  function applyFilter(){
+    var q = normalize(searchInput.value);
+    var visible = 0;
+    topics.forEach(function(t){
+      var catOk = activeFilter === "all" || t.getAttribute("data-cat") === activeFilter;
+      var searchOk = !q || q.split(/\s+/).every(function(word){ return t._searchText.indexOf(word) !== -1; });
+      var show = catOk && searchOk;
+      t.hidden = !show;
+      if(show) visible++;
+      var link = document.querySelector('[data-toc="' + t.id + '"]');
+      if(link && link.parentNode) link.parentNode.hidden = !show;
+    });
+    clearBtn.classList.toggle("show", searchInput.value.length > 0);
+    emptyState.classList.toggle("show", visible === 0);
+    if(visible === topics.length){
+      resultsLine.textContent = "מוצגים כל " + topics.length + " הנושאים";
+    } else if(visible === 0){
+      resultsLine.textContent = "לא נמצאו נושאים מתאימים לחיפוש";
+    } else {
+      resultsLine.textContent = "מוצגים " + visible + " מתוך " + topics.length + " נושאים";
+    }
+  }
+
+  searchInput.addEventListener("input", applyFilter);
+  clearBtn.addEventListener("click", function(){
+    searchInput.value = "";
+    applyFilter();
+    searchInput.focus();
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      activeFilter = chip.getAttribute("data-filter");
+      chips.forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      applyFilter();
+    });
+  });
+  document.getElementById("reset-all").addEventListener("click", function(){
+    searchInput.value = "";
+    activeFilter = "all";
+    chips.forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-filter") === "all" ? "true" : "false"); });
+    applyFilter();
+    searchInput.focus();
+  });
+
+  // Copy buttons
+  document.querySelectorAll(".copy-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var text = btn.getAttribute("data-copy") || "";
+      function done(){
+        var original = btn.textContent;
+        btn.textContent = "הועתק ✓";
+        setTimeout(function(){ btn.textContent = original; }, 1800);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch(e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  // IP checker
+  var ipInput = document.getElementById("ip-input");
+  var ipOutput = document.getElementById("ip-output");
+  function checkIp(){
+    var val = ipInput.value.trim();
+    ipOutput.classList.add("show");
+    var parts = val.split(".");
+    var valid = parts.length === 4 && parts.every(function(p){
+      return /^\d{1,3}$/.test(p) && Number(p) >= 0 && Number(p) <= 255 && String(Number(p)) === String(parseInt(p,10));
+    });
+    if(!valid){
+      ipOutput.innerHTML = "<p><strong>כתובת לא תקינה.</strong> כתובת IPv4 מורכבת מארבעה מספרים בין 0 ל־255 מופרדים בנקודות, למשל <code dir='ltr'>192.168.1.50</code>.</p>";
+      return;
+    }
+    var a = Number(parts[0]), b = Number(parts[1]);
+    var type, desc;
+    if(a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168)){
+      type = "כתובת פרטית";
+      desc = "זו כתובת בתוך רשת מקומית (LAN). היא לא נגישה ישירות מהאינטרנט, וכל בית או משרד יכולים להשתמש בה במקביל.";
+    } else if(a === 127){
+      type = "כתובת Loopback";
+      desc = "זו הכתובת שבה המחשב פונה לעצמו (localhost). שימושית לבדיקות מקומיות.";
+    } else if(a === 169 && b === 254){
+      type = "כתובת חירום (APIPA)";
+      desc = "המכשיר בחר את הכתובת הזו לעצמו כי שרת DHCP לא ענה. זו בדרך כלל תקלה: בדקו כבל, Wi-Fi והפעלה מחדש של הנתב.";
+    } else if(a === 100 && b >= 64 && b <= 127){
+      type = "כתובת CGNAT";
+      desc = "זו כתובת בטווח של ספקי אינטרנט (100.64.0.0/10). אם זו כתובת ה־WAN בנתב שלכם, אתם מאחורי NAT של הספק — Port Forwarding לא יעבוד בלי כתובת ציבורית אמיתית מהספק.";
+    } else if(a >= 224 && a <= 239){
+      type = "כתובת Multicast";
+      desc = "כתובת לשידור לקבוצת מכשירים בבת אחת, למשל שידורי וידאו ברשת. לא נותנים אותה למכשיר בודד.";
+    } else if(a === 0 || a >= 240){
+      type = "כתובת שמורה";
+      desc = "טווח שמור שאינו בשימוש רגיל למכשירים.";
+    } else {
+      type = "כתובת ציבורית";
+      desc = "זו כתובת באינטרנט הציבורי. אם זו כתובת ה־WAN של הנתב שלכם, אפשר להגיע אליה מבחוץ (בכפוף לכללי חומת האש והפורטים).";
+    }
+    ipOutput.innerHTML = "<p><strong>" + type + "</strong></p><p>" + desc + "</p>";
+  }
+  document.getElementById("ip-check").addEventListener("click", checkIp);
+  ipInput.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); checkIp(); } });
+
+  // Symptom helper
+  var answers = {
+    "no-net": "<p><strong>החשודים:</strong> נתב, מודם או תקלת ספק.</p><p>בדקו נוריות במודם, הפעילו מחדש מודם ואז נתב (30 שניות המתנה), ובדקו בממשק הנתב אם חיבור ה־WAN מחובר ויש כתובת ציבורית. אם ה־WAN מנותק — פנו לספק. ראו נושא 13, רצף הבדיקות הבסיסי.</p>",
+    "one-device": "<p><strong>החשודים:</strong> המכשיר עצמו — חיבור, כתובת או הגדרות.</p><p>בדקו שהוא מחובר לרשת הנכונה, הריצו <code>ipconfig</code> ובדקו כתובת. כתובת <code>169.254</code> אומרת שלא קיבל כתובת מ־DHCP. נסו <code>ipconfig /renew</code> או חיבור מחדש ל־Wi-Fi.</p>",
+    "slow": "<p><strong>קודם מפרידים:</strong> מדדו מהירות בכבל ישירות לנתב.</p><p>אם בכבל מהיר וב־Wi-Fi איטי — בעיית קליטה או הפרעות. אם גם בכבל איטי — בדקו מי צורך רוחב פס בבית, ומה מהירות ההעלאה בחבילה. ראו נושא 13.</p>",
+    "drops": "<p><strong>שאלת המפתח:</strong> כל הבית מתנתק ביחד, או רק Wi-Fi / מכשיר אחד?</p><p>כולם יחד — נתב מתחמם, קושחה או קו לא יציב; בדקו יומן אירועים ועדכנו קושחה. רק Wi-Fi — הפרעות וערוץ עמוס. מכשיר אחד — דרייבר או ניהול חשמל.</p>",
+    "dns": "<p><strong>זה כמעט בוודאות DNS.</strong></p><p>הריצו <code>ping 8.8.8.8</code> ואז <code>ping google.com</code>. אם הראשון עונה והשני לא — הגדירו שרת DNS ידני כמו <code>8.8.8.8</code> או <code>1.1.1.1</code>, והריצו <code>ipconfig /flushdns</code>. ראו נושא 8.</p>",
+    "port": "<p><strong>עברו על החמישייה:</strong> המכשיר עונה בתוך הבית? הכתובת הפרטית קבועה? כתובת ה־WAN זהה לכתובת החיצונית (אין CGNAT/Double NAT)? הפרוטוקול נכון? בודקים מבחוץ על סלולר?</p><p>ראו נושא 5 להגדרה נכונה ולאזהרות האבטחה.</p>",
+    "invisible": "<p><strong>החשודים:</strong> רשת אורחים מבודדת, Double NAT, בידוד לקוחות ב־Wi-Fi, או חומת אש של המחשב.</p><p>ודאו שכל המכשירים באותה רשת ובאותו טווח כתובות, וב־Windows שהרשת מוגדרת כפרטית. ראו נושא 13.</p>",
+    "nat": "<p><strong>הסיבה כמעט תמיד:</strong> Double NAT או CGNAT של הספק.</p><p>השוו את כתובת ה־WAN בנתב לכתובת שרואים באתר בדיקת IP. שונות — יש שכבת NAT נוספת. הפתרונות: Bridge לציוד הספק, או כתובת ציבורית מהספק. ראו נושאים 2 ו־4.</p>"
+  };
+  var symptomSelect = document.getElementById("symptom");
+  var symptomOutput = document.getElementById("symptom-output");
+  symptomSelect.addEventListener("change", function(){
+    var v = symptomSelect.value;
+    if(v && answers[v]){
+      symptomOutput.innerHTML = answers[v];
+      symptomOutput.classList.add("show");
+    } else {
+      symptomOutput.classList.remove("show");
+      symptomOutput.innerHTML = "";
+    }
+  });
+
+  // Reading progress + back to top
+  var progress = document.getElementById("progress");
+  var toTop = document.getElementById("to-top");
+  function onScroll(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    progress.style.width = pct + "%";
+    toTop.classList.toggle("show", window.scrollY > 900);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  toTop.addEventListener("click", function(){
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  });
+
+  applyFilter();
+})();
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script></body>
+</html>
