@@ -90,6 +90,7 @@ button{cursor:pointer}
   border-radius:14px;background:var(--surface-2);font-size:1.05rem;
 }
 .search-box input::placeholder{color:var(--muted)}
+.search-box input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 .clear-btn{
   min-height:48px;min-width:48px;padding:.5rem 1.1rem;border-radius:14px;font-weight:700;
   border:2px solid var(--control-line);background:var(--surface);display:none;
@@ -115,7 +116,7 @@ button{cursor:pointer}
 @media(min-width:980px){
   .layout{grid-template-columns:270px minmax(0,1fr);align-items:start}
   .layout.no-toc{grid-template-columns:minmax(0,1fr)}
-  .toc{position:sticky;top:calc(var(--toolbar-h) + 16px)}
+  .toc{position:sticky;top:calc(var(--toolbar-h) + 16px);max-height:calc(100dvh - var(--toolbar-h) - 32px);overflow-y:auto;overscroll-behavior:contain}
 }
 .toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;box-shadow:var(--shadow)}
 .toc h2{font-size:1.1rem;margin:0 0 .7rem}
@@ -193,8 +194,13 @@ th,td{border:1px solid var(--line);padding:.6rem .75rem;text-align:start;vertica
 thead th{background:var(--accent-soft);color:var(--accent-strong)}
 tbody th{background:var(--surface-2)}
 @media(max-width:640px){
-  table{font-size:.92rem}
-  th,td{padding:.5rem .45rem}
+  .toolbar .wrap{padding-block:.6rem;gap:.5rem}
+  .chip{padding:.35rem .85rem;font-size:.95rem}
+  .results-line{font-size:.9rem}
+  .topic{padding:1.25rem .95rem}
+  table{font-size:.9rem}
+  th,td{padding:.5rem .35rem}
+  td code,th code{font-size:.86em}
 }
 
 /* code blocks */
@@ -268,8 +274,24 @@ footer .credit{color:var(--muted)}
 .to-top.show{display:block}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 @media print{
-  .toolbar,.to-top,#progress,.copy-btn,.toc,.empty-state,.skip-link{display:none!important}
+  :root{
+    --bg:#fff;--surface:#fff;--surface-2:#f4f8fc;--ink:#10233c;--muted:#33475f;
+    --line:#9db4cc;--accent:#0067b9;--accent-strong:#004e8c;--accent-soft:#e1effc;
+    --teal:#005f55;--teal-soft:#e0f4f0;--amber:#6d4700;--amber-soft:#fdf0d3;
+    --red:#8f1d17;--red-soft:#fdecea;--code-bg:#fff;--code-ink:#10233c;
+    --hero-bg:#fff;--hero-ink:#10233c;--hero-muted:#33475f;--shadow:none;
+    color-scheme:light;
+  }
+  .toolbar,.to-top,#progress,.copy-btn,.toc,.empty-state,.skip-link,.hero-nodes{display:none!important}
   body{background:#fff}
+  .hero{border-block-end:2px solid var(--line)}
+  .hero h1 .en{color:var(--accent-strong)}
+  .hero-stats li{border-color:var(--line);background:#fff}
+  .hero-stats b{color:var(--accent-strong)}
+  .cmd{border:1px solid var(--line)}
+  .cmd-row + .cmd-row{border-top:1px solid var(--line)}
+  .cmd-note{color:var(--muted)}
+  .tool .go{display:none}
   .layout{grid-template-columns:1fr;padding-block:1rem}
   .topic,.topic[hidden]{display:block!important;box-shadow:none;break-inside:auto}
   .topic h2,.topic h3{break-after:avoid}
@@ -351,7 +373,7 @@ footer .credit{color:var(--muted)}
 
   <main id="main" class="topics" tabindex="-1">
     <!-- 1 LAN WAN -->
-    <section class="topic" id="lan-wan" data-cat="basics" data-search="lan wan local wide area network רשת מקומית רשת רחבה בית משרד אינטרנט ראוטר נתב ספק isp">
+    <section class="topic" id="lan-wan" data-cat="basics" data-search="lan wan local wide area network רשת מקומית רשת רחבה בית משרד אינטרנט ראוטר נתב ספק isp wifi אלחוטי סיב אופטי">
       <div class="topic-head">
         <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="8.5" y="3" width="7" height="7" rx="1.5"/><path d="M12 10v4M6.5 14v-2h11v2"/></svg></div>
         <div>
@@ -412,7 +434,7 @@ footer .credit{color:var(--muted)}
         <p>כל מכשיר ברשת צריך כתובת IP כדי שידעו לאן לשלוח לו מידע — כמו כתובת בית. בתוך ה־LAN משתמשים ב<strong>כתובות פרטיות</strong> שחוזרות על עצמן בכל בית בעולם. באינטרנט משתמשים ב<strong>כתובת ציבורית</strong> אחת וייחודית, שהנתב מקבל מהספק ומשתף בין כל המכשירים בבית בעזרת NAT.</p>
       </div>
       <h3>כתובת פרטית — בתוך הרשת שלכם</h3>
-      <p>תקן RFC 1918 של ה־IETF שמר שלושה טווחים של כתובות לשימוש פרטי בלבד. הכתובות האלה לעולם לא מופיעות באינטרנט הציבורי, ולכן כל בית ומשרד יכולים להשתמש בהן במקביל בלי להתנגש:</p>
+      <p>תקן RFC 1918 של ה־IETF שמר שלושה טווחים של כתובות לשימוש פרטי בלבד. הכתובות האלה לעולם אינן מופיעות באינטרנט הציבורי, ולכן כל בית ומשרד יכולים להשתמש בהן במקביל בלי להתנגש:</p>
       <table><colgroup><col style="width:38%"><col style="width:22%"><col style="width:40%"></colgroup>
         <caption>טווחי הכתובות הפרטיות ב־IPv4</caption>
         <thead><tr><th scope="col">טווח</th><th scope="col">דוגמה נפוצה</th><th scope="col">איפה פוגשים אותו</th></tr></thead>
@@ -452,7 +474,7 @@ footer .credit{color:var(--muted)}
         </div>
       </div>
       <div class="key-idea"><span class="label">בקצרה</span>
-        <p><strong>Default Gateway</strong> הוא "הדלת החוצה" — בדרך כלל הנתב עצמו, למשל <code>192.168.1.1</code>. כל תנועה ליעד שלא נמצא ברשת המקומית נשלחת אליו. <strong>Subnet Mask</strong> היא מה שמגדיר מה נחשב "רשת מקומית" ומה נחשב "בחוץ".</p>
+        <p><strong>Default Gateway</strong> הוא "הדלת החוצה" — בדרך כלל הנתב עצמו, למשל <code>192.168.1.1</code>. כל תנועה ליעד שלא נמצא ברשת המקומית נשלחת אליו. <strong>Subnet Mask</strong> היא מה שמגדירה מה נחשב "רשת מקומית" ומה נחשב "בחוץ".</p>
       </div>
       <h3>איך המחשב מחליט לאן לשלוח?</h3>
       <p>בכל פעם שמחשב שולח מידע, הוא שואל את עצמו שאלה אחת: האם היעד נמצא ברשת שלי? אם כן — שולחים ישירות למכשיר. אם לא — שולחים ל־Gateway, והוא כבר יידע להמשיך הלאה. בלי Gateway מוגדר, המחשב יכול לדבר רק עם מכשירים באותה רשת — מדפסת כן, אינטרנט לא.</p>
@@ -468,7 +490,7 @@ footer .credit{color:var(--muted)}
           <tr><td><code>255.255.255.252</code></td><td><code>/30</code></td><td>2</td><td>חיבור נקודה־לנקודה בין שני נתבים</td></tr>
         </tbody>
       </table>
-      <p>בכל רשת יש שתי כתובות שמורות שאסור לתת למכשיר: הכתובת הראשונה היא <strong>כתובת הרשת</strong> עצמה (למשל <code>192.168.1.0</code>), והאחרונה היא <strong>Broadcast</strong> (<code>192.168.1.255</code>) — כתובת ששולחת לכולם בבת אחת. לכן ב־<code>/24</code> יש 256 כתובות אבל רק 254 למכשירים.</p>
+      <p>ברשת רגילה יש שתי כתובות שמורות שאסור לתת למכשיר: הכתובת הראשונה היא <strong>כתובת הרשת</strong> עצמה (למשל <code>192.168.1.0</code>), והאחרונה היא <strong>Broadcast</strong> (<code>192.168.1.255</code>) — כתובת ששולחת לכולם בבת אחת. לכן ב־<code>/24</code> יש 256 כתובות אבל רק 254 למכשירים.</p>
       <div class="warn"><span class="label">שימו לב</span>
         <p>מסכה שגויה היא תקלה קלאסית שקשה לזהות: המחשב "חושב" שיעד מסוים נמצא אצלו ברשת ושולח ישירות, אבל בפועל היעד רחוק — והחיבור פשוט נתקע בלי הודעת שגיאה ברורה. אם הגדרתם כתובת ידנית, בדקו את המסכה פעמיים.</p>
       </div>
@@ -545,14 +567,14 @@ footer .credit{color:var(--muted)}
         <tbody>
           <tr><td>מצלמות אבטחה (NVR)</td><td><code>8000</code></td><td><code>192.168.1.60:8000</code></td><td>TCP</td></tr>
           <tr><td>שרת ביתי / NAS</td><td><code>8443</code></td><td><code>192.168.1.70:443</code></td><td>TCP</td></tr>
-          <tr><td>שרת משחק</td><td><code>25565</code></td><td><code>192.168.1.80:25565</code></td><td>TCP/UDP</td></tr>
+          <tr><td>שרת משחק</td><td><code>25565</code></td><td><code>192.168.1.80:25565</code></td><td>TCP</td></tr>
         </tbody>
       </table>
       <div class="danger"><span class="label">אזהרת אבטחה חשובה</span>
         <p>כל פורט פתוח הוא דלת שכל האינטרנט יכול לדפוק עליה — וסורקים אוטומטיים עושים את זה כל הזמן. לעולם אל תפתחו RDP ‏(<code>3389</code>) או ממשקי ניהול ישירות לאינטרנט עם סיסמה חלשה. אפשרויות בטוחות יותר: גישה דרך VPN הביתה (נושא 11), שירותי ענן של יצרן המצלמות, או לפחות סיסמה חזקה ועדכוני קושחה שוטפים. פורט חיצוני "מוזר" במקום הסטנדרטי מקטין רעש, אבל הוא לא תחליף לאבטחה אמיתית.</p>
       </div>
       <h3>ומה זה UPnP?</h3>
-      <p>UPnP מאפשר לתוכנות ולקונסולות לפתוח פורטים בנתב באופן אוטומטי, בלי שתיכנסו להגדרות. זה נוח למשחקים, אבל כל תוכנה ברשת — גם זדונית — יכולה לפתוח דלתות בלי לשאול. בבית עם גיימרים רבים משאירים אותו דלוק; בסביבה עסקית או רגישה לאבטחה, מקובל לכבות ולהגדיר כללים ידנית.</p>
+      <p>UPnP מאפשר לתוכנות ולקונסולות לפתוח פורטים בנתב באופן אוטומטי, בלי שתיכנסו להגדרות. זה נוח למשחקים, אבל כל תוכנה ברשת — גם זדונית — יכולה לפתוח דלתות בלי לשאול. בבתים של גיימרים רבים משאירים אותו דלוק; בסביבה עסקית או רגישה לאבטחה, מקובל לכבות ולהגדיר כללים ידנית.</p>
       <div class="example"><span class="label">מהשטח</span>
         <p>הפורט "פתוח" אבל הגישה לא עובדת? שלוש בדיקות לפי הסדר: האם המכשיר באמת עונה בתוך הבית בכתובת הפרטית? האם הכתובת הציבורית בנתב זהה למה שרואים באתר בדיקת IP? האם חומת האש של המחשב עצמו חוסמת? ברוב המקרים אחת מהשלוש היא התשובה.</p>
       </div>
@@ -941,7 +963,7 @@ footer .credit{color:var(--muted)}
     </section>
 
     <!-- 14 Tools -->
-    <section class="topic" id="tools" data-cat="trouble" data-search="כלים בודק כתובת ip מונחון מילון מושגים mac mtu ping latency jitter bandwidth">
+    <section class="topic" id="tools" data-cat="trouble" data-search="כלים בודק כתובת ip ipv6 מונחון מילון מושגים mac mtu ping latency jitter bandwidth wifi חומת אש">
       <div class="topic-head">
         <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></div>
         <div>
@@ -953,9 +975,9 @@ footer .credit{color:var(--muted)}
       <div class="tool-grid">
         <div class="tool">
           <h3>בודק כתובת IP</h3>
-          <p>הזינו כתובת IPv4 וגלו מיד אם היא פרטית, ציבורית או מיוחדת.</p>
+          <p>הזינו כתובת IPv4 או IPv6 וגלו מיד אם היא פרטית, ציבורית או מיוחדת. אפשר גם עם קידומת CIDR, למשל <code dir="ltr">192.168.1.0/24</code>.</p>
           <label for="ip-input">כתובת IP לבדיקה</label>
-          <input id="ip-input" type="text" inputmode="decimal" placeholder="192.168.1.50" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" dir="ltr">
+          <input id="ip-input" type="text" inputmode="text" placeholder="192.168.1.50" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" dir="ltr">
           <button type="button" class="go" id="ip-check">בדיקת הכתובת</button>
           <div class="tool-output" id="ip-output" role="status" aria-live="polite"></div>
         </div>
@@ -992,7 +1014,7 @@ footer .credit{color:var(--muted)}
           <tr><th scope="row">Latency / Ping</th><td>זמן התגובה — כמה זמן לוקח לחבילה להגיע ולחזור, במילישניות. חשוב למשחקים ושיחות.</td></tr>
           <tr><th scope="row">Jitter</th><td>אי־יציבות בזמן התגובה. Jitter גבוה גורם לקיטועים בשיחות וידאו.</td></tr>
           <tr><th scope="row">Packet Loss</th><td>אובדן חבילות בדרך. אפילו אחוזים בודדים מורגשים מאוד בשיחות ובמשחקים.</td></tr>
-          <tr><th scope="row">MTU</th><td>גודל המנה המרבי שעובר בקישור בלי פיצול. ערך שגוי גורם לתקלות מוזרות — אתרים מסוימים נתקעים, אחרים עובדים.</td></tr>
+          <tr><th scope="row">MTU</th><td>גודל החבילה המרבי שעובר בקישור בלי פיצול. ערך שגוי גורם לתקלות מוזרות — אתרים מסוימים נתקעים, אחרים עובדים.</td></tr>
           <tr><th scope="row">Firewall</th><td>חומת אש — מסננת תנועה לפי כללים: מה מותר, מה חסום, מאיפה ולאן.</td></tr>
           <tr><th scope="row">ISP</th><td>ספק שירותי האינטרנט — החברה שמחברת אתכם לאינטרנט.</td></tr>
           <tr><th scope="row">Firmware</th><td>התוכנה הפנימית של הנתב. עדכון שוטף = יציבות ואבטחה.</td></tr>
@@ -1029,6 +1051,7 @@ footer .credit{color:var(--muted)}
 </footer>
 
 <button type="button" class="to-top" id="to-top" aria-label="חזרה לראש העמוד">↑</button>
+<p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
 
 <script>
 (function(){
@@ -1061,26 +1084,71 @@ footer .credit{color:var(--muted)}
       .replace(/ף/g, "פ").replace(/ץ/g, "צ")
       .replace(/[^a-z0-9\u05D0-\u05EA./]+/g, " ")
       .replace(/\bwi fi\b/g, "wifi")
+      .replace(/וואי פיי|ווייפיי|וייפיי|וואיפיי/g, "wifi")
+      .replace(/ראוטר/g, "נתב")
+      .replace(/גיימינג/g, "משחקימ")
       .replace(/\s+/g, " ").trim();
   }
   // Precompute searchable text per topic
   topics.forEach(function(t){
-    t._searchText = normalize((t.getAttribute("data-search") || "") + " " + t.textContent);
+    t._keysText = normalize(t.getAttribute("data-search") || "");
+    var head = t.querySelector("h2");
+    var tag = t.querySelector(".tagline");
+    t._titleText = normalize((head ? head.textContent : "") + " " + (tag ? tag.textContent : ""));
+    t._searchText = normalize(t._keysText + " " + t.textContent);
+    t._tokens = t._searchText.split(" ");
   });
+  function stripHebrewPrefixes(token){
+    var out = token, i;
+    for(i = 0; i < 2 && out.length > 2 && "הבלומשכ".indexOf(out.charAt(0)) !== -1; i++){
+      out = out.slice(1);
+    }
+    return out;
+  }
+  function wordMatch(word, topic){
+    if(word.length > 3) return topic._searchText.indexOf(word) !== -1;
+    var hebrewShort = word.length <= 2 && /[\u05D0-\u05EA]/.test(word);
+    return topic._tokens.some(function(token){
+      var bare = stripHebrewPrefixes(token);
+      if(hebrewShort) return token === word || bare === word;
+      return token.indexOf(word) === 0 || bare.indexOf(word) === 0;
+    });
+  }
+  function relevance(topic, q, words){
+    var score = 0;
+    if(topic._titleText.indexOf(q) !== -1) score += 50;
+    if(topic._keysText.indexOf(q) !== -1) score += 30;
+    if(topic._searchText.indexOf(q) !== -1) score += 20;
+    words.forEach(function(word){
+      if(topic._titleText.indexOf(word) !== -1) score += 10;
+      if(topic._keysText.indexOf(word) !== -1) score += 6;
+      score += 1;
+    });
+    return score;
+  }
 
   function applyFilter(){
     var q = normalize(searchInput.value);
+    var words = q ? q.split(/\s+/).map(function(w){ return w.replace(/^\.+|\.+$/g, ""); }).filter(Boolean) : [];
     var visible = 0;
-    topics.forEach(function(t){
+    var ranked = [];
+    topics.forEach(function(t, idx){
       var catOk = activeFilter === "all" || t.getAttribute("data-cat") === activeFilter;
-      var words = q ? q.split(/\s+/).map(function(w){ return w.replace(/^\.+|\.+$/g, ""); }).filter(Boolean) : [];
-      var searchOk = words.every(function(word){ return t._searchText.indexOf(word) !== -1; });
+      var searchOk = words.every(function(word){ return wordMatch(word, t); });
       var show = catOk && searchOk;
       t.hidden = !show;
-      if(show) visible++;
+      t.style.order = "";
+      if(show){
+        visible++;
+        ranked.push({ topic: t, idx: idx, score: words.length ? relevance(t, q, words) : 0 });
+      }
       var link = document.querySelector('[data-toc="' + t.id + '"]');
       if(link && link.parentNode) link.parentNode.hidden = !show;
     });
+    if(words.length){
+      ranked.sort(function(a, b){ return (b.score - a.score) || (a.idx - b.idx); });
+      ranked.forEach(function(entry, i){ entry.topic.style.order = String(i); });
+    }
     clearBtn.classList.toggle("show", searchInput.value.length > 0);
     emptyState.classList.toggle("show", visible === 0);
     toc.hidden = visible === 0;
@@ -1118,8 +1186,9 @@ footer .credit{color:var(--muted)}
   });
   chips.forEach(function(chip){
     chip.addEventListener("click", function(){
-      activeFilter = chip.getAttribute("data-filter");
-      chips.forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      var next = chip.getAttribute("data-filter");
+      activeFilter = (next !== "all" && activeFilter === next) ? "all" : next;
+      chips.forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-filter") === activeFilter ? "true" : "false"); });
       applyFilter();
       maybeScrollToToolbar();
     });
@@ -1142,6 +1211,8 @@ footer .credit{color:var(--muted)}
     btn.addEventListener("click", function(){
       var text = btn.getAttribute("data-copy") || "";
       function done(ok){
+        var status = document.getElementById("copy-status");
+        if(status) status.textContent = ok ? "הפקודה הועתקה: " + text : "ההעתקה נכשלה";
         btn.textContent = ok ? "הועתק ✓" : "ההעתקה נכשלה";
         btn.setAttribute("aria-label", ok ? "הועתק: " + text : "ההעתקה נכשלה");
         if(timer) clearTimeout(timer);
@@ -1180,76 +1251,160 @@ footer .credit{color:var(--muted)}
   // IP checker
   var ipInput = document.getElementById("ip-input");
   var ipOutput = document.getElementById("ip-output");
+  function formatIpv4(num){
+    return [(num >>> 24) & 255, (num >>> 16) & 255, (num >>> 8) & 255, num & 255].join(".");
+  }
+  function classifyIpv4(a, b, c, val){
+    if(val === "255.255.255.255") return ["כתובת Broadcast כללית", "כתובת שידור לכל המכשירים ברשת המקומית. לא נותנים אותה למכשיר בודד."];
+    if(val === "0.0.0.0") return ["כתובת לא מוגדרת", "משמשת מכשיר שטרם קיבל כתובת, או כציון של \"כל הכתובות\" בהגדרות שרת. לא כתובת של מכשיר אמיתי."];
+    if(a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168))
+      return ["כתובת פרטית", "זו כתובת בתוך רשת מקומית (LAN). היא לא נגישה ישירות מהאינטרנט, וכל בית או משרד יכולים להשתמש בה במקביל."];
+    if(a === 127) return ["כתובת Loopback", "זו הכתובת שבה המחשב פונה לעצמו (localhost). שימושית לבדיקות מקומיות."];
+    if(a === 169 && b === 254) return ["כתובת חירום (APIPA)", "המכשיר בחר את הכתובת הזו לעצמו כי שרת DHCP לא ענה. זו בדרך כלל תקלה: בדקו כבל, Wi-Fi והפעלה מחדש של הנתב."];
+    if(a === 100 && b >= 64 && b <= 127) return ["כתובת CGNAT", "זו כתובת בטווח של ספקי אינטרנט (100.64.0.0/10). אם זו כתובת ה־WAN בנתב שלכם, אתם מאחורי NAT של הספק — Port Forwarding לא יעבוד בלי כתובת ציבורית אמיתית מהספק."];
+    if((a === 192 && b === 0 && c === 2) || (a === 198 && b === 51 && c === 100) || (a === 203 && b === 0 && c === 113))
+      return ["כתובת תיעוד (TEST-NET)", "טווח שמור לדוגמאות ותיעוד בלבד — כתובות כאלה לא קיימות באינטרנט האמיתי ולא שייכות לאף ספק."];
+    if(a === 198 && (b === 18 || b === 19)) return ["כתובת בדיקות (Benchmarking)", "טווח שמור לבדיקות ביצועים של ציוד רשת, לא לשימוש רגיל של מכשירים."];
+    if(a === 192 && b === 88 && c === 99) return ["כתובת מיוחדת (6to4 לשעבר)", "טווח ששימש בעבר כממסר 6to4 והוצא משימוש. לא כתובת רגילה של מכשיר או של ספק."];
+    if((a === 192 && b === 31 && c === 196) || (a === 192 && b === 52 && c === 193) ||
+       (a === 192 && b === 12 && c === 109) || (a === 192 && b === 175 && c === 48))
+      return ["כתובת מיוחדת (Anycast)", "טווח שמור לשירותי תשתית של האינטרנט (כגון שרתי AS112 ו־AMT). לא כתובת של מכשיר ביתי או של חיבור רגיל."];
+    if(a >= 224 && a <= 239) return ["כתובת Multicast", "כתובת לשידור לקבוצת מכשירים בבת אחת, למשל שידורי וידאו ברשת. לא נותנים אותה למכשיר בודד."];
+    if(a === 0 || a >= 240 || (a === 192 && b === 0 && c === 0))
+      return ["כתובת שמורה", "טווח שמור שאינו בשימוש רגיל למכשירים."];
+    return ["כתובת ציבורית", "זו כתובת באינטרנט הציבורי. אם זו כתובת ה־WAN של הנתב שלכם, אפשר להגיע אליה מבחוץ (בכפוף לכללי חומת האש והפורטים)."];
+  }
+  function parseIpv6(val){
+    var zone = null;
+    var pct = val.indexOf("%");
+    if(pct !== -1){
+      zone = val.slice(pct + 1);
+      val = val.slice(0, pct);
+      if(!/^[0-9A-Za-z._-]+$/.test(zone)) return null;
+    }
+    if(val.indexOf(".") !== -1){
+      var lastColon = val.lastIndexOf(":");
+      if(lastColon === -1) return null;
+      var v4 = val.slice(lastColon + 1).split(".");
+      var v4ok = v4.length === 4 && v4.every(function(o){
+        return /^(0|[1-9]\d{0,2})$/.test(o) && Number(o) <= 255;
+      });
+      if(!v4ok) return null;
+      var g1 = ((Number(v4[0]) << 8) | Number(v4[1])).toString(16);
+      var g2 = ((Number(v4[2]) << 8) | Number(v4[3])).toString(16);
+      val = val.slice(0, lastColon) + ":" + g1 + ":" + g2;
+    }
+    var halves = val.split("::");
+    if(halves.length > 2) return null;
+    function groupsOf(text){ return text === "" ? [] : text.split(":"); }
+    var left = groupsOf(halves[0]);
+    var right = halves.length === 2 ? groupsOf(halves[1]) : null;
+    var raw;
+    if(right === null){
+      if(left.length !== 8) return null;
+      raw = left;
+    } else {
+      var missing = 8 - left.length - right.length;
+      if(missing < 1) return null;
+      raw = left.concat(new Array(missing).fill("0"), right);
+    }
+    var groups = [];
+    for(var i = 0; i < raw.length; i++){
+      if(!/^[0-9a-fA-F]{1,4}$/.test(raw[i])) return null;
+      groups.push(parseInt(raw[i], 16));
+    }
+    return { groups: groups, zone: zone };
+  }
+  function classifyIpv6(g){
+    var allZero = g.every(function(x){ return x === 0; });
+    if(allZero) return ["כתובת לא מוגדרת (IPv6)", "הכתובת :: מציינת \"אין כתובת\" — מכשיר שטרם קיבל כתובת, או \"כל הכתובות\" בהגדרות שרת."];
+    if(g.slice(0, 7).every(function(x){ return x === 0; }) && g[7] === 1)
+      return ["כתובת Loopback (IPv6)", "הכתובת ::1 היא המקבילה של 127.0.0.1 — המחשב פונה לעצמו."];
+    if(g.slice(0, 5).every(function(x){ return x === 0; }) && g[5] === 0xffff)
+      return ["כתובת IPv4 ממופה (IPv6)", "כתובת זו מייצגת כתובת IPv4 בתוך IPv6: " + formatIpv4(((g[6] << 16) | g[7]) >>> 0) + "."];
+    if((g[0] & 0xffc0) === 0xfe80)
+      return ["כתובת מקומית לקישור (Link-Local)", "כתובת fe80::… קיימת בכל מכשיר ועובדת רק בתוך הרשת המקומית — לא מנותבת לאינטרנט."];
+    if((g[0] & 0xfe00) === 0xfc00)
+      return ["כתובת פרטית מקומית (ULA)", "המקבילה ב־IPv6 לכתובות הפרטיות של IPv4 — לשימוש בתוך הרשת בלבד, לא באינטרנט."];
+    if((g[0] & 0xff00) === 0xff00)
+      return ["כתובת Multicast (IPv6)", "כתובת לשידור לקבוצת מכשירים בבת אחת. לא נותנים אותה למכשיר בודד."];
+    if(g[0] === 0x2001 && g[1] === 0x0db8)
+      return ["כתובת תיעוד (IPv6)", "הטווח 2001:db8::/32 שמור לדוגמאות ותיעוד בלבד — לא קיים באינטרנט האמיתי."];
+    if(g[0] === 0x0064 && g[1] === 0xff9b)
+      return ["כתובת תרגום NAT64 (IPv6)", "טווח מיוחד שמשמש לתרגום בין IPv6 ל־IPv4 אצל ספקים. לא כתובת רגילה של מכשיר."];
+    if((g[0] & 0xe000) === 0x2000)
+      return ["כתובת ציבורית גלובלית (IPv6)", "זו כתובת IPv6 באינטרנט הציבורי. כל מכשיר יכול לקבל כתובת כזו משלו, בלי NAT — ההגנה נעשית בחומת האש."];
+    return ["כתובת שמורה או מיוחדת (IPv6)", "טווח שאינו בשימוש רגיל למכשירים באינטרנט."];
+  }
   function checkIp(){
-    var val = ipInput.value.trim();
+    var raw = ipInput.value.replace(/\s+/g, "");
     var prefix = null;
-    var slash = val.indexOf("/");
+    var val = raw;
+    var slash = raw.indexOf("/");
     if(slash !== -1){
-      var prefixText = val.slice(slash + 1);
-      val = val.slice(0, slash);
-      prefix = /^\d{1,2}$/.test(prefixText) && Number(prefixText) <= 32 ? Number(prefixText) : -1;
+      var prefixText = raw.slice(slash + 1);
+      val = raw.slice(0, slash);
+      prefix = /^(0|[1-9]\d{0,2})$/.test(prefixText) ? Number(prefixText) : -1;
     }
     ipOutput.classList.add("show");
     if(!val){
       ipInput.setAttribute("aria-invalid", "true");
-      ipOutput.innerHTML = "<p><strong>הזינו כתובת לבדיקה</strong>, למשל <code dir='ltr'>192.168.1.50</code>.</p>";
+      ipOutput.innerHTML = "<p><strong>הזינו כתובת לבדיקה</strong>, למשל <code dir='ltr'>192.168.1.50</code> או <code dir='ltr'>fe80::1</code>.</p>";
+      onScroll();
+      return;
+    }
+    var isV6 = val.indexOf(":") !== -1;
+    if(isV6){
+      var parsed = (prefix === null || (prefix >= 0 && prefix <= 128)) ? parseIpv6(val) : null;
+      if(!parsed){
+        ipInput.setAttribute("aria-invalid", "true");
+        ipOutput.innerHTML = "<p><strong>כתובת IPv6 לא תקינה.</strong> כתובת IPv6 נכתבת בקבוצות הקסדצימליות מופרדות בנקודתיים, למשל <code dir='ltr'>2001:db8::1</code> או <code dir='ltr'>fe80::1</code>, עם קידומת בין ‎/0‎ ל־‎/128‎.</p>";
+        onScroll();
+        return;
+      }
+      ipInput.removeAttribute("aria-invalid");
+      var v6 = classifyIpv6(parsed.groups);
+      ipOutput.innerHTML = "<p><strong>" + v6[0] + "</strong></p><p>" + v6[1] + "</p>" +
+        (parsed.zone ? "<p>הסיומת <code dir='ltr'>%" + parsed.zone + "</code> מציינת את כרטיס הרשת במחשב (Zone ID), ואינה חלק מהכתובת עצמה.</p>" : "") +
+        (prefix !== null ? "<p>הקידומת <code dir='ltr'>/" + prefix + "</code> מציינת שחלק הרשת תופס " + prefix + " מתוך 128 ביטים, והשאר מזהים את המכשיר בתוכה.</p>" : "");
       onScroll();
       return;
     }
     var parts = val.split(".");
     var leadingZero = parts.some(function(p){ return /^\d+$/.test(p) && p.length > 1 && p.charAt(0) === "0"; });
-    var valid = prefix !== -1 && parts.length === 4 && !leadingZero && parts.every(function(p){
+    var valid = (prefix === null || (prefix >= 0 && prefix <= 32)) && parts.length === 4 && !leadingZero && parts.every(function(p){
       return /^\d{1,3}$/.test(p) && Number(p) <= 255;
     });
     if(!valid){
       ipInput.setAttribute("aria-invalid", "true");
-      ipOutput.innerHTML = "<p><strong>כתובת לא תקינה.</strong> כתובת IPv4 מורכבת מארבעה מספרים בין 0 ל־255 מופרדים בנקודות, למשל <code dir='ltr'>192.168.1.50</code>." +
+      ipOutput.innerHTML = "<p><strong>כתובת לא תקינה.</strong> כתובת IPv4 מורכבת מארבעה מספרים בין 0 ל־255 מופרדים בנקודות, למשל <code dir='ltr'>192.168.1.50</code>, עם קידומת בין ‎/0‎ ל־‎/32‎." +
         (leadingZero ? " שימו לב: בלי אפסים מובילים בתחילת מספר." : "") + "</p>";
       onScroll();
       return;
     }
     ipInput.removeAttribute("aria-invalid");
-    var a = Number(parts[0]), b = Number(parts[1]), c = Number(parts[2]);
-    var type, desc;
-    if(val === "255.255.255.255"){
-      type = "כתובת Broadcast כללית";
-      desc = "כתובת שידור לכל המכשירים ברשת המקומית. לא נותנים אותה למכשיר בודד.";
-    } else if(val === "0.0.0.0"){
-      type = "כתובת לא מוגדרת";
-      desc = "משמשת מכשיר שטרם קיבל כתובת, או כציון של \"כל הכתובות\" בהגדרות שרת. לא כתובת של מכשיר אמיתי.";
-    } else if(a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168)){
-      type = "כתובת פרטית";
-      desc = "זו כתובת בתוך רשת מקומית (LAN). היא לא נגישה ישירות מהאינטרנט, וכל בית או משרד יכולים להשתמש בה במקביל.";
-    } else if(a === 127){
-      type = "כתובת Loopback";
-      desc = "זו הכתובת שבה המחשב פונה לעצמו (localhost). שימושית לבדיקות מקומיות.";
-    } else if(a === 169 && b === 254){
-      type = "כתובת חירום (APIPA)";
-      desc = "המכשיר בחר את הכתובת הזו לעצמו כי שרת DHCP לא ענה. זו בדרך כלל תקלה: בדקו כבל, Wi-Fi והפעלה מחדש של הנתב.";
-    } else if(a === 100 && b >= 64 && b <= 127){
-      type = "כתובת CGNAT";
-      desc = "זו כתובת בטווח של ספקי אינטרנט (100.64.0.0/10). אם זו כתובת ה־WAN בנתב שלכם, אתם מאחורי NAT של הספק — Port Forwarding לא יעבוד בלי כתובת ציבורית אמיתית מהספק.";
-    } else if((a === 192 && b === 0 && c === 2) || (a === 198 && b === 51 && c === 100) || (a === 203 && b === 0 && c === 113)){
-      type = "כתובת תיעוד (TEST-NET)";
-      desc = "טווח שמור לדוגמאות ותיעוד בלבד — כתובות כאלה לא קיימות באינטרנט האמיתי ולא שייכות לאף ספק.";
-    } else if(a === 198 && (b === 18 || b === 19)){
-      type = "כתובת בדיקות (Benchmarking)";
-      desc = "טווח שמור לבדיקות ביצועים של ציוד רשת, לא לשימוש רגיל של מכשירים.";
-    } else if(a === 192 && b === 88 && c === 99){
-      type = "כתובת מיוחדת (6to4 לשעבר)";
-      desc = "טווח ששימש בעבר כממסר 6to4 והוצא משימוש. לא כתובת רגילה של מכשיר או של ספק.";
-    } else if(a >= 224 && a <= 239){
-      type = "כתובת Multicast";
-      desc = "כתובת לשידור לקבוצת מכשירים בבת אחת, למשל שידורי וידאו ברשת. לא נותנים אותה למכשיר בודד.";
-    } else if(a === 0 || a >= 240 || (a === 192 && b === 0 && c === 0)){
-      type = "כתובת שמורה";
-      desc = "טווח שמור שאינו בשימוש רגיל למכשירים.";
-    } else {
-      type = "כתובת ציבורית";
-      desc = "זו כתובת באינטרנט הציבורי. אם זו כתובת ה־WAN של הנתב שלכם, אפשר להגיע אליה מבחוץ (בכפוף לכללי חומת האש והפורטים).";
+    var a = Number(parts[0]), b = Number(parts[1]), c = Number(parts[2]), d = Number(parts[3]);
+    var result = classifyIpv4(a, b, c, val);
+    var extra = "";
+    if(prefix !== null){
+      var ipNum = (((a << 24) | (b << 16) | (c << 8) | d) >>> 0);
+      var mask = prefix === 0 ? 0 : ((0xffffffff << (32 - prefix)) >>> 0);
+      var network = (ipNum & mask) >>> 0;
+      var broadcast = (network | (~mask >>> 0)) >>> 0;
+      extra = "<p>הקידומת <code dir='ltr'>/" + prefix + "</code> מציינת שחלק הרשת תופס " + prefix + " מתוך 32 ביטים. " +
+        "טווח הרשת: <code dir='ltr'>" + formatIpv4(network) + " – " + formatIpv4(broadcast) + "</code>. ";
+      if(prefix <= 30){
+        var usable = Math.pow(2, 32 - prefix) - 2;
+        extra += "כתובות למכשירים: " + usable.toLocaleString("he-IL") + ".</p>";
+        if(ipNum === network) extra += "<p><strong>שימו לב:</strong> זו כתובת הרשת עצמה — לא נותנים אותה למכשיר.</p>";
+        else if(ipNum === broadcast) extra += "<p><strong>שימו לב:</strong> זו כתובת ה־Broadcast של הרשת — לא נותנים אותה למכשיר בודד.</p>";
+      } else if(prefix === 31){
+        extra += "בחיבור נקודה־לנקודה כזה שתי הכתובות שמישות לשני הנתבים.</p>";
+      } else {
+        extra += "זו כתובת יחידה של מכשיר אחד.</p>";
+      }
     }
-    ipOutput.innerHTML = "<p><strong>" + type + "</strong></p><p>" + desc + "</p>" +
-      (prefix !== null ? "<p>הקידומת <code dir='ltr'>/" + prefix + "</code> מציינת ש־" + prefix + " הביטים הראשונים הם חלק הרשת, והשאר מזהים את המכשיר בתוכה.</p>" : "");
+    ipOutput.innerHTML = "<p><strong>" + result[0] + "</strong></p><p>" + result[1] + "</p>" + extra;
     onScroll();
   }
   document.getElementById("ip-check").addEventListener("click", checkIp);
