@@ -121,7 +121,7 @@ button{cursor:pointer}
 .toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;box-shadow:var(--shadow)}
 .toc h2{font-size:1.1rem;margin:0 0 .7rem}
 .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
-@media(max-width:979px){.toc ol{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+@media(max-width:979px){.toc ol{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}}
 .toc a{
   display:flex;align-items:center;gap:.55rem;padding:.5rem .6rem;border-radius:10px;
   text-decoration:none;color:var(--ink);font-weight:600;min-height:44px;
@@ -201,6 +201,7 @@ tbody th{background:var(--surface-2)}
   table{font-size:.9rem}
   th,td{padding:.5rem .35rem}
   td code,th code{font-size:.86em}
+  .tool select{font-size:.95rem}
 }
 
 /* code blocks */
@@ -373,7 +374,7 @@ footer .credit{color:var(--muted)}
 
   <main id="main" class="topics" tabindex="-1">
     <!-- 1 LAN WAN -->
-    <section class="topic" id="lan-wan" data-cat="basics" data-search="lan wan local wide area network רשת מקומית רשת רחבה בית משרד אינטרנט ראוטר נתב ספק isp wifi אלחוטי סיב אופטי">
+    <section class="topic" id="lan-wan" data-cat="basics" data-search="lan wan local wide area network רשת מקומית רשת רחבה בית משרד אינטרנט ראוטר נתב ספק isp wifi אלחוטי סיב אופטי כבל אתרנט נתב נוסף שני נתבים mbps gbps">
       <div class="topic-head">
         <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="8.5" y="3" width="7" height="7" rx="1.5"/><path d="M12 10v4M6.5 14v-2h11v2"/></svg></div>
         <div>
@@ -385,10 +386,10 @@ footer .credit{color:var(--muted)}
         <p><strong>LAN</strong> היא הרשת המקומית שלכם — כל המכשירים בבית או במשרד. <strong>WAN</strong> היא הרשת הרחבה שמחוץ לכם — בפועל, החיבור לספק האינטרנט ולאינטרנט כולו. הנתב (ראוטר) יושב באמצע ומחבר בין השתיים.</p>
       </div>
       <h3>מה זה LAN?</h3>
-      <p>LAN הם ראשי תיבות של <span dir="ltr" lang="en">Local Area Network</span> — רשת מקומית. זו הרשת הפרטית בתוך הבית או המשרד: המחשבים, הטלפונים, הטלוויזיה החכמה, המדפסת, המצלמות והשרת הביתי. כל המכשירים האלה מחוברים לנתב בכבל רשת או ב־Wi-Fi, ומדברים זה עם זה במהירות גבוהה בלי לצאת לאינטרנט.</p>
+      <p>LAN הן ראשי התיבות של <span dir="ltr" lang="en">Local Area Network</span> — רשת מקומית. זו הרשת הפרטית בתוך הבית או המשרד: המחשבים, הטלפונים, הטלוויזיה החכמה, המדפסת, המצלמות והשרת הביתי. כל המכשירים האלה מחוברים לנתב בכבל רשת או ב־Wi-Fi, ומדברים זה עם זה במהירות גבוהה בלי לצאת לאינטרנט.</p>
       <p>דוגמה: כשאתם מדפיסים מהמחשב למדפסת בבית, או מעבירים קובץ בין שני מחשבים באותה רשת — התנועה נשארת בתוך ה־LAN ולא עוברת דרך ספק האינטרנט. לכן זה עובד גם כשהאינטרנט מנותק, וזו גם בדיקה חשובה בתקלות: אם המכשירים בבית מדברים זה עם זה אבל אין אינטרנט — הבעיה כנראה בצד ה־WAN.</p>
       <h3>מה זה WAN?</h3>
-      <p>WAN הם ראשי תיבות של <span dir="ltr" lang="en">Wide Area Network</span> — רשת רחבה. בנתב הביתי, פורט ה־WAN הוא החיבור החוצה: לספק האינטרנט (ISP), ומשם לאינטרנט העולמי. בנתבים רבים הפורט הזה מסומן בצבע שונה או בכיתוב WAN / Internet, ובו מחברים את המודם או את כבל הסיב/הנחושת מהספק.</p>
+      <p>WAN הן ראשי התיבות של <span dir="ltr" lang="en">Wide Area Network</span> — רשת רחבה. בנתב הביתי, פורט ה־WAN הוא החיבור החוצה: לספק האינטרנט (ISP), ומשם לאינטרנט העולמי. בנתבים רבים הפורט הזה מסומן בצבע שונה או בכיתוב WAN / Internet, ובו מחברים את המודם או את כבל הסיב/הנחושת מהספק.</p>
       <p>בעסקים, WAN יכול להיות גם חיבור בין סניפים: למשל חברה עם משרד בתל אביב ומחסן בחיפה מחברת את שתי הרשתות המקומיות דרך קו WAN ייעודי או דרך VPN מעל האינטרנט, כך שמבחינת העובדים זו רשת אחת גדולה.</p>
       <ol class="flow" aria-label="תרשים זרימה: מהמכשיר בבית אל האינטרנט">
         <li><b>מכשירים בבית</b><span>מחשב, טלפון, טלוויזיה — רשת LAN</span></li>
@@ -505,7 +506,7 @@ footer .credit{color:var(--muted)}
       <p>אם ה־Gateway עונה אבל <code>8.8.8.8</code> לא — הבעיה בחיבור החוצה (WAN/ספק). אם שניהם עונים אבל אתרים לא נפתחים בשם — הבעיה ב־DNS. זו שיטת האבחון הבסיסית ביותר, והיא עובדת כמעט תמיד.</p>
     </section>
     <!-- 4 NAT -->
-    <section class="topic" id="nat" data-cat="services" data-search="nat pat network address translation תרגום כתובות פורטים double nat סוגי nat open moderate strict משחקים">
+    <section class="topic" id="nat" data-cat="services" data-search="nat pat network address translation תרגום כתובות פורטים double nat סוגי nat open moderate strict משחקים פלייסטיישן playstation xbox">
       <div class="topic-head">
         <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg></div>
         <div>
@@ -541,7 +542,7 @@ footer .credit{color:var(--muted)}
     </section>
 
     <!-- 5 Port Forwarding -->
-    <section class="topic" id="port-forwarding" data-cat="services" data-search="port forwarding פתיחת פורטים הפניית פורט upnp מצלמות שרת משחקים tcp udp">
+    <section class="topic" id="port-forwarding" data-cat="services" data-search="port forwarding פתיחת פורטים הפניית פורט upnp מצלמות שרת משחקים tcp udp ssh ftp סריקה פיירוול">
       <div class="topic-head">
         <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/><path d="M5 5v14" stroke-dasharray="3 3"/></svg></div>
         <div>
@@ -581,7 +582,7 @@ footer .credit{color:var(--muted)}
     </section>
 
     <!-- 6 DMZ -->
-    <section class="topic" id="dmz" data-cat="advanced" data-search="dmz demilitarized zone אזור מפורז שרת חשוף אבטחה חומת אש">
+    <section class="topic" id="dmz" data-cat="advanced" data-search="dmz demilitarized zone אזור מפורז שרת חשוף אבטחה חומת אש פיירוול האקר פריצה">
       <div class="topic-head">
         <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6l8-3Z"/><path d="M12 8v5M9.5 10.5h5"/></svg></div>
         <div>
@@ -623,7 +624,7 @@ footer .credit{color:var(--muted)}
       </div>
     </section>
     <!-- 7 DHCP -->
-    <section class="topic" id="dhcp" data-cat="services" data-search="dhcp dora lease חלוקת כתובות אוטומטית שרת reservation הזמנה pool טווח כתובות">
+    <section class="topic" id="dhcp" data-cat="services" data-search="dhcp dora lease חלוקת כתובות אוטומטית שרת reservation הזמנה pool טווח כתובות כתובת כפולה התנגשות">
       <div class="topic-head">
         <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/><circle cx="7" cy="8" r="1" fill="currentColor"/><circle cx="7" cy="16" r="1" fill="currentColor"/></svg></div>
         <div>
@@ -668,7 +669,7 @@ footer .credit{color:var(--muted)}
     </section>
 
     <!-- 8 DNS -->
-    <section class="topic" id="dns" data-cat="services" data-search="dns domain name system שמות דומיין תרגום שמות 8.8.8.8 1.1.1.1 nslookup רשומות a aaaa cname mx txt">
+    <section class="topic" id="dns" data-cat="services" data-search="dns domain name system שמות דומיין תרגום שמות 8.8.8.8 1.1.1.1 nslookup רשומות a aaaa cname mx txt אתר אתרים">
       <div class="topic-head">
         <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></div>
         <div>
@@ -715,7 +716,7 @@ footer .credit{color:var(--muted)}
         <div class="cmd-row"><code dir="ltr">ipconfig /flushdns</code><span class="cmd-note" dir="rtl">ניקוי מטמון DNS במחשב</span><button type="button" class="copy-btn" data-copy="ipconfig /flushdns" title="העתקת הפקודה: ipconfig /flushdns" aria-label="העתקת הפקודה ipconfig /flushdns" aria-live="polite">העתקה</button></div>
       </div>
       <div class="example"><span class="label">מהשטח</span>
-        <p>"הוואטסאפ עובד אבל אתרים לא נפתחים" — סימן קלאסי לבעיית DNS: אפליקציות שכבר מחוברות ממשיכות לעבוד, אבל חיבורים חדשים שצריכים תרגום שם נכשלים. החלפת שרת DNS ל־<code>8.8.8.8</code> היא בדיקה של דקה שמאשרת או שוללת את הכיוון.</p>
+        <p>"וואטסאפ עובד אבל אתרים לא נפתחים" — סימן קלאסי לבעיית DNS: אפליקציות שכבר מחוברות ממשיכות לעבוד, אבל חיבורים חדשים שצריכים תרגום שם נכשלים. החלפת שרת DNS ל־<code>8.8.8.8</code> היא בדיקה של דקה שמאשרת או שוללת את הכיוון.</p>
       </div>
       <div class="warn"><span class="label">DNS מאובטח</span>
         <p>שאילתות DNS רגילות אינן מוצפנות — הספק וכל מי שבדרך רואים לאילו אתרים אתם פונים (גם אם התוכן עצמו מוצפן ב־HTTPS). פרוטוקולים חדשים כמו DoH ו־DoT מצפינים את השאילתות, וחלק מהדפדפנים המודרניים מפעילים אותם כברירת מחדל כשהשרת תומך בכך.</p>
@@ -764,7 +765,7 @@ footer .credit{color:var(--muted)}
       </div>
     </section>
     <!-- 10 VLAN -->
-    <section class="topic" id="vlan" data-cat="advanced" data-search="vlan virtual lan רשת וירטואלית הפרדה tagging trunk 802.1q switch מתג אורחים מצלמות">
+    <section class="topic" id="vlan" data-cat="advanced" data-search="vlan virtual lan רשת וירטואלית הפרדה tagging trunk 802.1q switch מתג אורחים מצלמות טלפון פיירוול">
       <div class="topic-head">
         <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg></div>
         <div>
@@ -804,7 +805,7 @@ footer .credit{color:var(--muted)}
     </section>
 
     <!-- 11 VPN -->
-    <section class="topic" id="vpn" data-cat="advanced" data-search="vpn virtual private network מנהרה מוצפנת site to site remote access wireguard openvpn ipsec עבודה מהבית">
+    <section class="topic" id="vpn" data-cat="advanced" data-search="vpn virtual private network מנהרה מוצפנת הצפנה encryption site to site remote access wireguard openvpn ipsec עבודה מהבית">
       <div class="topic-head">
         <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg></div>
         <div>
@@ -881,7 +882,7 @@ footer .credit{color:var(--muted)}
       </div>
     </section>
     <!-- 13 Troubleshooting -->
-    <section class="topic" id="troubleshooting" data-cat="trouble" data-search="תקלות פתרון בעיות אין אינטרנט איטי wifi ניתוקים אבחון troubleshooting ping לא עובד">
+    <section class="topic" id="troubleshooting" data-cat="trouble" data-search="תקלות פתרון בעיות אין אינטרנט איטי wifi ניתוקים אבחון troubleshooting ping לא עובד קליטה חלשה אנטנה תדר ערוצים ghz חדר קומה מרתף גינה סימן קריאה משולש צהוב חדר נוסף חצר שיחת וידאו זום נטפליקס סטרימינג בדיקת מהירות speedtest פיירוול ssid">
       <div class="topic-head">
         <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg></div>
         <div>
@@ -963,7 +964,7 @@ footer .credit{color:var(--muted)}
     </section>
 
     <!-- 14 Tools -->
-    <section class="topic" id="tools" data-cat="trouble" data-search="כלים בודק כתובת ip ipv6 מונחון מילון מושגים mac mtu ping latency jitter bandwidth wifi חומת אש">
+    <section class="topic" id="tools" data-cat="trouble" data-search="כלים בודק כתובת ip ipv6 מונחון מילון מושגים mac mtu ping latency jitter bandwidth wifi חומת אש פיירוול access point נקודת גישה mesh ssid שם רשת wpa wpa2 wpa3 מגדיל טווח רפיטר repeater extender אתרנט לאג lag חסימה איפוס reset">
       <div class="topic-head">
         <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></div>
         <div>
@@ -988,12 +989,12 @@ footer .credit{color:var(--muted)}
           <label for="symptom">בחירת תסמין</label>
           <select id="symptom">
             <option value="">— בחרו תסמין —</option>
-            <option value="no-net">אין אינטרנט בכלל בכל המכשירים</option>
+            <option value="no-net">אין אינטרנט בכל המכשירים</option>
             <option value="one-device">רק מכשיר אחד בלי אינטרנט</option>
             <option value="slow">האינטרנט איטי</option>
             <option value="drops">ניתוקים חוזרים</option>
-            <option value="dns">אפליקציות עובדות, אתרים לא נפתחים</option>
-            <option value="port">פתחתי פורט וזה לא עובד מבחוץ</option>
+            <option value="dns">אתרים לא נפתחים, אפליקציות כן</option>
+            <option value="port">פתחתי פורט — לא עובד מבחוץ</option>
             <option value="invisible">מכשירים בבית לא רואים זה את זה</option>
             <option value="nat">המשחק מראה Strict NAT</option>
           </select>
@@ -1010,6 +1011,9 @@ footer .credit{color:var(--muted)}
           <tr><th scope="row">Switch (מתג)</th><td>מחבר מכשירים בכבל בתוך ה־LAN ומעביר תנועה בדרך כלל רק לפורט של היעד הנכון.</td></tr>
           <tr><th scope="row">Access Point</th><td>נקודת גישה שמרחיבה Wi-Fi לרשת קיימת, בלי ליצור רשת חדשה.</td></tr>
           <tr><th scope="row">Mesh</th><td>כמה נקודות Wi-Fi שעובדות כרשת אחת ומעבירות מכשירים ביניהן בצורה חלקה.</td></tr>
+          <tr><th scope="row">SSID</th><td>שם רשת ה־Wi-Fi כפי שהוא מופיע ברשימת הרשתות במכשיר. לכל תדר ולרשת אורחים יכול להיות SSID משלהם.</td></tr>
+          <tr><th scope="row">WPA2 / WPA3</th><td>תקני האבטחה של Wi-Fi. הסיסמה שמזינים כשמתחברים לרשת היא סיסמת ה־WPA; WPA3 הוא התקן החדש והחזק יותר, ו־WEP הישן כבר לא בטוח לשימוש.</td></tr>
+          <tr><th scope="row">מגדיל טווח</th><td>מכשיר (Repeater / Extender) שקולט Wi-Fi קיים ומשדר אותו הלאה לאזור מרוחק. פשוט וזול, אבל בדרך כלל איטי יותר מנקודת גישה בכבל או מ־Mesh.</td></tr>
           <tr><th scope="row">Bandwidth</th><td>רוחב פס — כמות המידע המרבית ליחידת זמן, נמדד במגה־ביט או בגיגה־ביט לשנייה.</td></tr>
           <tr><th scope="row">Latency / Ping</th><td>זמן התגובה — כמה זמן לוקח לחבילה להגיע ולחזור, במילישניות. חשוב למשחקים ושיחות.</td></tr>
           <tr><th scope="row">Jitter</th><td>אי־יציבות בזמן התגובה. Jitter גבוה גורם לקיטועים בשיחות וידאו.</td></tr>
@@ -1018,6 +1022,7 @@ footer .credit{color:var(--muted)}
           <tr><th scope="row">Firewall</th><td>חומת אש — מסננת תנועה לפי כללים: מה מותר, מה חסום, מאיפה ולאן.</td></tr>
           <tr><th scope="row">ISP</th><td>ספק שירותי האינטרנט — החברה שמחברת אתכם לאינטרנט.</td></tr>
           <tr><th scope="row">Firmware</th><td>התוכנה הפנימית של הנתב. עדכון שוטף = יציבות ואבטחה.</td></tr>
+          <tr><th scope="row">איפוס (Reset)</th><td>החזרת הנתב להגדרות היצרן בלחיצה ארוכה על כפתור ה־Reset. מוחק את כל ההגדרות — שם רשת, סיסמה, פתיחת פורטים — ולכן עושים אותו רק כמוצא אחרון, ולא כתחליף להפעלה מחדש רגילה.</td></tr>
         </tbody>
       </table>
 
@@ -1087,6 +1092,26 @@ footer .credit{color:var(--muted)}
       .replace(/וואי פיי|ווייפיי|וייפיי|וואיפיי/g, "wifi")
       .replace(/ראוטר/g, "נתב")
       .replace(/גיימינג/g, "משחקימ")
+      .replace(/מצלמות|מצלמת/g, "מצלמה")
+      .replace(/אפליקציות/g, "אפליקציה")
+      .replace(/נוריות/g, "נורית")
+      .replace(/סיסמאות|סיסמות|סיסמת/g, "סיסמה")
+      .replace(/וואטסאפ|ווטסאפ/g, "whatsapp")
+      .replace(/פיירוול/g, "firewall")
+      .replace(/פינג/g, "ping")
+      .replace(/אבטחת/g, "אבטחה")
+      .replace(/ערוצימ/g, "ערוצ")
+      .replace(/פתוחימ/g, "פתוח")
+      .replace(/\brouters?\b/g, "נתב")
+      .replace(/\bmodem\b/g, "מודמ")
+      .replace(/\bcameras?\b/g, "מצלמה")
+      .replace(/\bpassword\b/g, "סיסמה")
+      .replace(/\bfiber\b/g, "סיב")
+      .replace(/\bethernet\b/g, "אתרנט")
+      .replace(/\bdownload\b/g, "הורדה")
+      .replace(/\bphishing\b/g, "דיוג")
+      .replace(/ריסטארט/g, "הפעלה")
+      .replace(/\brestart\b/g, "הפעלה")
       .replace(/\s+/g, " ").trim();
   }
   // Precompute searchable text per topic
@@ -1094,7 +1119,8 @@ footer .credit{color:var(--muted)}
     t._keysText = normalize(t.getAttribute("data-search") || "");
     var head = t.querySelector("h2");
     var tag = t.querySelector(".tagline");
-    t._titleText = normalize((head ? head.textContent : "") + " " + (tag ? tag.textContent : ""));
+    t._titleText = normalize(head ? head.textContent : "");
+    t._tagText = normalize(tag ? tag.textContent : "");
     t._searchText = normalize(t._keysText + " " + t.textContent);
     t._tokens = t._searchText.split(" ");
   });
@@ -1114,13 +1140,21 @@ footer .credit{color:var(--muted)}
       return token.indexOf(word) === 0 || bare.indexOf(word) === 0;
     });
   }
+  function exactWord(text, word){
+    return text.split(" ").some(function(token){
+      return token === word || stripHebrewPrefixes(token) === word;
+    });
+  }
   function relevance(topic, q, words){
     var score = 0;
-    if(topic._titleText.indexOf(q) !== -1) score += 50;
-    if(topic._keysText.indexOf(q) !== -1) score += 30;
+    var single = words.length === 1;
+    if(single ? exactWord(topic._titleText, q) : topic._titleText.indexOf(q) !== -1) score += 50;
+    if(single ? exactWord(topic._tagText, q) : topic._tagText.indexOf(q) !== -1) score += 12;
+    if(single ? exactWord(topic._keysText, q) : topic._keysText.indexOf(q) !== -1) score += 30;
     if(topic._searchText.indexOf(q) !== -1) score += 20;
     words.forEach(function(word){
       if(topic._titleText.indexOf(word) !== -1) score += 10;
+      if(topic._tagText.indexOf(word) !== -1) score += 2;
       if(topic._keysText.indexOf(word) !== -1) score += 6;
       score += 1;
     });
@@ -1254,7 +1288,7 @@ footer .credit{color:var(--muted)}
   function formatIpv4(num){
     return [(num >>> 24) & 255, (num >>> 16) & 255, (num >>> 8) & 255, num & 255].join(".");
   }
-  function classifyIpv4(a, b, c, val){
+  function classifyIpv4(a, b, c, d, val){
     if(val === "255.255.255.255") return ["כתובת Broadcast כללית", "כתובת שידור לכל המכשירים ברשת המקומית. לא נותנים אותה למכשיר בודד."];
     if(val === "0.0.0.0") return ["כתובת לא מוגדרת", "משמשת מכשיר שטרם קיבל כתובת, או כציון של \"כל הכתובות\" בהגדרות שרת. לא כתובת של מכשיר אמיתי."];
     if(a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168))
@@ -1270,6 +1304,8 @@ footer .credit{color:var(--muted)}
        (a === 192 && b === 12 && c === 109) || (a === 192 && b === 175 && c === 48))
       return ["כתובת מיוחדת (Anycast)", "טווח שמור לשירותי תשתית של האינטרנט (כגון שרתי AS112 ו־AMT). לא כתובת של מכשיר ביתי או של חיבור רגיל."];
     if(a >= 224 && a <= 239) return ["כתובת Multicast", "כתובת לשידור לקבוצת מכשירים בבת אחת, למשל שידורי וידאו ברשת. לא נותנים אותה למכשיר בודד."];
+    if(a === 192 && b === 0 && c === 0 && (d === 9 || d === 10 || d === 170 || d === 171))
+      return ["כתובת מיוחדת (תשתית אינטרנט)", "כתובת שמורה לשירותי תשתית — גילוי שערי NAT (PCP/TURN) או תרגום NAT64/DNS64. לא כתובת של מכשיר רגיל."];
     if(a === 0 || a >= 240 || (a === 192 && b === 0 && c === 0))
       return ["כתובת שמורה", "טווח שמור שאינו בשימוש רגיל למכשירים."];
     return ["כתובת ציבורית", "זו כתובת באינטרנט הציבורי. אם זו כתובת ה־WAN של הנתב שלכם, אפשר להגיע אליה מבחוץ (בכפוף לכללי חומת האש והפורטים)."];
@@ -1328,9 +1364,16 @@ footer .credit{color:var(--muted)}
       return ["כתובת פרטית מקומית (ULA)", "המקבילה ב־IPv6 לכתובות הפרטיות של IPv4 — לשימוש בתוך הרשת בלבד, לא באינטרנט."];
     if((g[0] & 0xff00) === 0xff00)
       return ["כתובת Multicast (IPv6)", "כתובת לשידור לקבוצת מכשירים בבת אחת. לא נותנים אותה למכשיר בודד."];
+    if(g[0] === 0x3fff && g[1] < 0x1000)
+      return ["כתובת תיעוד (IPv6)", "הטווח 3fff::/20 שמור לדוגמאות ותיעוד בלבד — לא קיים באינטרנט האמיתי."];
+    if(g[0] === 0x0100 && g[1] === 0 && g[2] === 0 && g[3] === 0)
+      return ["כתובת השלכה (Discard-Only)", "הטווח 100::/64 מיועד לתנועה שמיועדת להיזרק בשקט, למשל בחסימת כתובות. לא כתובת של מכשיר."];
+    if((g[0] & 0xffc0) === 0xfec0)
+      return ["כתובת Site-Local לשעבר", "טווח ישן של כתובות פרטיות ב־IPv6 שהוצא משימוש. כיום משתמשים בכתובות ULA ‏(fd00::…) במקומו."];
     if(g[0] === 0x2001 && g[1] === 0x0db8)
       return ["כתובת תיעוד (IPv6)", "הטווח 2001:db8::/32 שמור לדוגמאות ותיעוד בלבד — לא קיים באינטרנט האמיתי."];
-    if(g[0] === 0x0064 && g[1] === 0xff9b)
+    if(g[0] === 0x0064 && g[1] === 0xff9b &&
+       ((g[2] === 0 && g[3] === 0 && g[4] === 0 && g[5] === 0) || g[2] === 1))
       return ["כתובת תרגום NAT64 (IPv6)", "טווח מיוחד שמשמש לתרגום בין IPv6 ל־IPv4 אצל ספקים. לא כתובת רגילה של מכשיר."];
     if((g[0] & 0xe000) === 0x2000)
       return ["כתובת ציבורית גלובלית (IPv6)", "זו כתובת IPv6 באינטרנט הציבורי. כל מכשיר יכול לקבל כתובת כזו משלו, בלי NAT — ההגנה נעשית בחומת האש."];
@@ -1384,7 +1427,7 @@ footer .credit{color:var(--muted)}
     }
     ipInput.removeAttribute("aria-invalid");
     var a = Number(parts[0]), b = Number(parts[1]), c = Number(parts[2]), d = Number(parts[3]);
-    var result = classifyIpv4(a, b, c, val);
+    var result = classifyIpv4(a, b, c, d, val);
     var extra = "";
     if(prefix !== null){
       var ipNum = (((a << 24) | (b << 16) | (c << 8) | d) >>> 0);
