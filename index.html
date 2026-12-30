@@ -220,7 +220,7 @@ tbody th{background:var(--surface-2)}
 
 /* tools */
 .tool-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
-@media(min-width:820px){.tool-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(min-width:820px){.tool-grid{grid-template-columns:minmax(0,1fr)}}
 .tool{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:1.2rem;min-width:0}
 .tool h3{margin-block-start:0}
 .tool label{font-weight:700;display:block;margin-block-end:.4rem}
@@ -449,7 +449,7 @@ footer .credit{color:var(--muted)}
         <div class="cmd-row"><code dir="ltr">ip addr</code><span class="cmd-note" dir="rtl">Linux</span><button type="button" class="copy-btn" data-copy="ip addr" title="העתקת הפקודה: ip addr" aria-label="העתקת הפקודה ip addr" aria-live="polite">העתקה</button></div>
         <div class="cmd-row"><code dir="ltr">ifconfig</code><span class="cmd-note" dir="rtl">macOS</span><button type="button" class="copy-btn" data-copy="ifconfig" title="העתקת הפקודה: ifconfig" aria-label="העתקת הפקודה ifconfig" aria-live="polite">העתקה</button></div>
       </div>
-      <p>בפלט מחפשים את שורת IPv4 Address — זו הכתובת הפרטית של המחשב, ולידה Default Gateway ו־Subnet Mask שנסביר בנושא הבא. בסוף המדריך יש כלי שמזהה מיד אם כתובת היא פרטית, ציבורית או מיוחדת.</p>
+      <p>בפלט מחפשים את שורת IPv4 Address — זו הכתובת הפרטית של המחשב, ולידה Default Gateway ו־Subnet Mask שנסביר בנושא הבא.</p>
     </section>
 
     <!-- 3 Gateway -->
@@ -951,25 +951,16 @@ footer .credit{color:var(--muted)}
     </section>
 
     <!-- 14 Tools -->
-    <section class="topic" id="tools" data-cat="trouble" data-search="כלים בודק כתובת ip ipv6 מונחון מילון מושגים mac mtu ping latency jitter bandwidth wifi חומת אש פיירוול access point נקודת גישה mesh ssid שם רשת wpa wpa2 wpa3 מגדיל טווח רפיטר repeater extender אתרנט לאג lag חסימה איפוס reset">
+    <section class="topic" id="tools" data-cat="trouble" data-search="כלים מונחון מילון מושגים mac mtu ping latency jitter bandwidth wifi חומת אש פיירוול access point נקודת גישה mesh ssid שם רשת wpa wpa2 wpa3 מגדיל טווח רפיטר repeater extender אתרנט לאג lag חסימה איפוס reset">
       <div class="topic-head">
         <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></div>
         <div>
           <h2>כלים מהירים ומונחון</h2>
-          <p class="tagline">בודק כתובות, מאתר תקלות לפי תסמין, ומילון מושגים קצר</p>
+          <p class="tagline">מאתר תקלות לפי תסמין, ומילון מושגים קצר</p>
         </div>
       </div>
 
       <div class="tool-grid">
-        <div class="tool">
-          <h3>בודק כתובת IP</h3>
-          <p>הזינו כתובת IPv4 או IPv6 וגלו מיד אם היא פרטית, ציבורית או מיוחדת. אפשר גם עם קידומת CIDR, למשל <code dir="ltr">192.168.1.0/24</code>.</p>
-          <label for="ip-input">כתובת IP לבדיקה</label>
-          <input id="ip-input" type="text" inputmode="text" placeholder="192.168.1.50" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" dir="ltr">
-          <button type="button" class="go" id="ip-check">בדיקת הכתובת</button>
-          <div class="tool-output" id="ip-output" role="status" aria-live="polite"></div>
-        </div>
-
         <div class="tool">
           <h3>מה התקלה שלי?</h3>
           <p>בחרו את התסמין שהכי מתאים, וקבלו כיוון בדיקה ראשון.</p>
@@ -1268,177 +1259,6 @@ footer .credit{color:var(--muted)}
       } else { fallback(); }
     });
   });
-
-  // IP checker
-  var ipInput = document.getElementById("ip-input");
-  var ipOutput = document.getElementById("ip-output");
-  function formatIpv4(num){
-    return [(num >>> 24) & 255, (num >>> 16) & 255, (num >>> 8) & 255, num & 255].join(".");
-  }
-  function classifyIpv4(a, b, c, d, val){
-    if(val === "255.255.255.255") return ["כתובת Broadcast כללית", "כתובת שידור לכל המכשירים ברשת המקומית. לא נותנים אותה למכשיר בודד."];
-    if(val === "0.0.0.0") return ["כתובת לא מוגדרת", "משמשת מכשיר שטרם קיבל כתובת, או כציון של \"כל הכתובות\" בהגדרות שרת. לא כתובת של מכשיר אמיתי."];
-    if(a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168))
-      return ["כתובת פרטית", "זו כתובת בתוך רשת מקומית (LAN). היא לא נגישה ישירות מהאינטרנט, וכל בית או משרד יכולים להשתמש בה במקביל."];
-    if(a === 127) return ["כתובת Loopback", "זו הכתובת שבה המחשב פונה לעצמו (localhost). שימושית לבדיקות מקומיות."];
-    if(a === 169 && b === 254) return ["כתובת חירום (APIPA)", "המכשיר בחר את הכתובת הזו לעצמו כי שרת DHCP לא ענה. זו בדרך כלל תקלה: בדקו כבל, Wi-Fi והפעלה מחדש של הנתב."];
-    if(a === 100 && b >= 64 && b <= 127) return ["כתובת CGNAT", "זו כתובת בטווח של ספקי אינטרנט (100.64.0.0/10). אם זו כתובת ה־WAN בנתב שלכם, אתם מאחורי NAT של הספק — Port Forwarding לא יעבוד בלי כתובת ציבורית אמיתית מהספק."];
-    if((a === 192 && b === 0 && c === 2) || (a === 198 && b === 51 && c === 100) || (a === 203 && b === 0 && c === 113))
-      return ["כתובת תיעוד (TEST-NET)", "טווח שמור לדוגמאות ותיעוד בלבד — כתובות כאלה לא קיימות באינטרנט האמיתי ולא שייכות לאף ספק."];
-    if(a === 198 && (b === 18 || b === 19)) return ["כתובת בדיקות (Benchmarking)", "טווח שמור לבדיקות ביצועים של ציוד רשת, לא לשימוש רגיל של מכשירים."];
-    if(a === 192 && b === 88 && c === 99) return ["כתובת מיוחדת (6to4 לשעבר)", "טווח ששימש בעבר כממסר 6to4 והוצא משימוש. לא כתובת רגילה של מכשיר או של ספק."];
-    if((a === 192 && b === 31 && c === 196) || (a === 192 && b === 52 && c === 193) ||
-       (a === 192 && b === 12 && c === 109) || (a === 192 && b === 175 && c === 48))
-      return ["כתובת מיוחדת (Anycast)", "טווח שמור לשירותי תשתית של האינטרנט (כגון שרתי AS112 ו־AMT). לא כתובת של מכשיר ביתי או של חיבור רגיל."];
-    if(a >= 224 && a <= 239) return ["כתובת Multicast", "כתובת לשידור לקבוצת מכשירים בבת אחת, למשל שידורי וידאו ברשת. לא נותנים אותה למכשיר בודד."];
-    if(a === 192 && b === 0 && c === 0 && (d === 9 || d === 10 || d === 170 || d === 171))
-      return ["כתובת מיוחדת (תשתית אינטרנט)", "כתובת שמורה לשירותי תשתית — גילוי שערי NAT (PCP/TURN) או תרגום NAT64/DNS64. לא כתובת של מכשיר רגיל."];
-    if(a === 0 || a >= 240 || (a === 192 && b === 0 && c === 0))
-      return ["כתובת שמורה", "טווח שמור שאינו בשימוש רגיל למכשירים."];
-    return ["כתובת ציבורית", "זו כתובת באינטרנט הציבורי. אם זו כתובת ה־WAN של הנתב שלכם, אפשר להגיע אליה מבחוץ (בכפוף לכללי חומת האש והפורטים)."];
-  }
-  function parseIpv6(val){
-    var zone = null;
-    var pct = val.indexOf("%");
-    if(pct !== -1){
-      zone = val.slice(pct + 1);
-      val = val.slice(0, pct);
-      if(!/^[0-9A-Za-z._-]+$/.test(zone)) return null;
-    }
-    if(val.indexOf(".") !== -1){
-      var lastColon = val.lastIndexOf(":");
-      if(lastColon === -1) return null;
-      var v4 = val.slice(lastColon + 1).split(".");
-      var v4ok = v4.length === 4 && v4.every(function(o){
-        return /^(0|[1-9]\d{0,2})$/.test(o) && Number(o) <= 255;
-      });
-      if(!v4ok) return null;
-      var g1 = ((Number(v4[0]) << 8) | Number(v4[1])).toString(16);
-      var g2 = ((Number(v4[2]) << 8) | Number(v4[3])).toString(16);
-      val = val.slice(0, lastColon) + ":" + g1 + ":" + g2;
-    }
-    var halves = val.split("::");
-    if(halves.length > 2) return null;
-    function groupsOf(text){ return text === "" ? [] : text.split(":"); }
-    var left = groupsOf(halves[0]);
-    var right = halves.length === 2 ? groupsOf(halves[1]) : null;
-    var raw;
-    if(right === null){
-      if(left.length !== 8) return null;
-      raw = left;
-    } else {
-      var missing = 8 - left.length - right.length;
-      if(missing < 1) return null;
-      raw = left.concat(new Array(missing).fill("0"), right);
-    }
-    var groups = [];
-    for(var i = 0; i < raw.length; i++){
-      if(!/^[0-9a-fA-F]{1,4}$/.test(raw[i])) return null;
-      groups.push(parseInt(raw[i], 16));
-    }
-    return { groups: groups, zone: zone };
-  }
-  function classifyIpv6(g){
-    var allZero = g.every(function(x){ return x === 0; });
-    if(allZero) return ["כתובת לא מוגדרת (IPv6)", "הכתובת :: מציינת \"אין כתובת\" — מכשיר שטרם קיבל כתובת, או \"כל הכתובות\" בהגדרות שרת."];
-    if(g.slice(0, 7).every(function(x){ return x === 0; }) && g[7] === 1)
-      return ["כתובת Loopback (IPv6)", "הכתובת ::1 היא המקבילה של 127.0.0.1 — המחשב פונה לעצמו."];
-    if(g.slice(0, 5).every(function(x){ return x === 0; }) && g[5] === 0xffff)
-      return ["כתובת IPv4 ממופה (IPv6)", "כתובת זו מייצגת כתובת IPv4 בתוך IPv6: " + formatIpv4(((g[6] << 16) | g[7]) >>> 0) + "."];
-    if((g[0] & 0xffc0) === 0xfe80)
-      return ["כתובת מקומית לקישור (Link-Local)", "כתובת fe80::… קיימת בכל מכשיר ועובדת רק בתוך הרשת המקומית — לא מנותבת לאינטרנט."];
-    if((g[0] & 0xfe00) === 0xfc00)
-      return ["כתובת פרטית מקומית (ULA)", "המקבילה ב־IPv6 לכתובות הפרטיות של IPv4 — לשימוש בתוך הרשת בלבד, לא באינטרנט."];
-    if((g[0] & 0xff00) === 0xff00)
-      return ["כתובת Multicast (IPv6)", "כתובת לשידור לקבוצת מכשירים בבת אחת. לא נותנים אותה למכשיר בודד."];
-    if(g[0] === 0x3fff && g[1] < 0x1000)
-      return ["כתובת תיעוד (IPv6)", "הטווח 3fff::/20 שמור לדוגמאות ותיעוד בלבד — לא קיים באינטרנט האמיתי."];
-    if(g[0] === 0x0100 && g[1] === 0 && g[2] === 0 && g[3] === 0)
-      return ["כתובת השלכה (Discard-Only)", "הטווח 100::/64 מיועד לתנועה שמיועדת להיזרק בשקט, למשל בחסימת כתובות. לא כתובת של מכשיר."];
-    if((g[0] & 0xffc0) === 0xfec0)
-      return ["כתובת Site-Local לשעבר", "טווח ישן של כתובות פרטיות ב־IPv6 שהוצא משימוש. כיום משתמשים בכתובות ULA ‏(fd00::…) במקומו."];
-    if(g[0] === 0x2001 && g[1] === 0x0db8)
-      return ["כתובת תיעוד (IPv6)", "הטווח 2001:db8::/32 שמור לדוגמאות ותיעוד בלבד — לא קיים באינטרנט האמיתי."];
-    if(g[0] === 0x0064 && g[1] === 0xff9b &&
-       ((g[2] === 0 && g[3] === 0 && g[4] === 0 && g[5] === 0) || g[2] === 1))
-      return ["כתובת תרגום NAT64 (IPv6)", "טווח מיוחד שמשמש לתרגום בין IPv6 ל־IPv4 אצל ספקים. לא כתובת רגילה של מכשיר."];
-    if((g[0] & 0xe000) === 0x2000)
-      return ["כתובת ציבורית גלובלית (IPv6)", "זו כתובת IPv6 באינטרנט הציבורי. כל מכשיר יכול לקבל כתובת כזו משלו, בלי NAT — ההגנה נעשית בחומת האש."];
-    return ["כתובת שמורה או מיוחדת (IPv6)", "טווח שאינו בשימוש רגיל למכשירים באינטרנט."];
-  }
-  function checkIp(){
-    var raw = ipInput.value.replace(/\s+/g, "");
-    var prefix = null;
-    var val = raw;
-    var slash = raw.indexOf("/");
-    if(slash !== -1){
-      var prefixText = raw.slice(slash + 1);
-      val = raw.slice(0, slash);
-      prefix = /^(0|[1-9]\d{0,2})$/.test(prefixText) ? Number(prefixText) : -1;
-    }
-    ipOutput.classList.add("show");
-    if(!val){
-      ipInput.setAttribute("aria-invalid", "true");
-      ipOutput.innerHTML = "<p><strong>הזינו כתובת לבדיקה</strong>, למשל <code dir='ltr'>192.168.1.50</code> או <code dir='ltr'>fe80::1</code>.</p>";
-      onScroll();
-      return;
-    }
-    var isV6 = val.indexOf(":") !== -1;
-    if(isV6){
-      var parsed = (prefix === null || (prefix >= 0 && prefix <= 128)) ? parseIpv6(val) : null;
-      if(!parsed){
-        ipInput.setAttribute("aria-invalid", "true");
-        ipOutput.innerHTML = "<p><strong>כתובת IPv6 לא תקינה.</strong> כתובת IPv6 נכתבת בקבוצות הקסדצימליות מופרדות בנקודתיים, למשל <code dir='ltr'>2001:db8::1</code> או <code dir='ltr'>fe80::1</code>, עם קידומת בין ‎/0‎ ל־‎/128‎.</p>";
-        onScroll();
-        return;
-      }
-      ipInput.removeAttribute("aria-invalid");
-      var v6 = classifyIpv6(parsed.groups);
-      ipOutput.innerHTML = "<p><strong>" + v6[0] + "</strong></p><p>" + v6[1] + "</p>" +
-        (parsed.zone ? "<p>הסיומת <code dir='ltr'>%" + parsed.zone + "</code> מציינת את כרטיס הרשת במחשב (Zone ID), ואינה חלק מהכתובת עצמה.</p>" : "") +
-        (prefix !== null ? "<p>הקידומת <code dir='ltr'>/" + prefix + "</code> מציינת שחלק הרשת תופס " + prefix + " מתוך 128 ביטים, והשאר מזהים את המכשיר בתוכה.</p>" : "");
-      onScroll();
-      return;
-    }
-    var parts = val.split(".");
-    var leadingZero = parts.some(function(p){ return /^\d+$/.test(p) && p.length > 1 && p.charAt(0) === "0"; });
-    var valid = (prefix === null || (prefix >= 0 && prefix <= 32)) && parts.length === 4 && !leadingZero && parts.every(function(p){
-      return /^\d{1,3}$/.test(p) && Number(p) <= 255;
-    });
-    if(!valid){
-      ipInput.setAttribute("aria-invalid", "true");
-      ipOutput.innerHTML = "<p><strong>כתובת לא תקינה.</strong> כתובת IPv4 מורכבת מארבעה מספרים בין 0 ל־255 מופרדים בנקודות, למשל <code dir='ltr'>192.168.1.50</code>, עם קידומת בין ‎/0‎ ל־‎/32‎." +
-        (leadingZero ? " שימו לב: בלי אפסים מובילים בתחילת מספר." : "") + "</p>";
-      onScroll();
-      return;
-    }
-    ipInput.removeAttribute("aria-invalid");
-    var a = Number(parts[0]), b = Number(parts[1]), c = Number(parts[2]), d = Number(parts[3]);
-    var result = classifyIpv4(a, b, c, d, val);
-    var extra = "";
-    if(prefix !== null){
-      var ipNum = (((a << 24) | (b << 16) | (c << 8) | d) >>> 0);
-      var mask = prefix === 0 ? 0 : ((0xffffffff << (32 - prefix)) >>> 0);
-      var network = (ipNum & mask) >>> 0;
-      var broadcast = (network | (~mask >>> 0)) >>> 0;
-      extra = "<p>הקידומת <code dir='ltr'>/" + prefix + "</code> מציינת שחלק הרשת תופס " + prefix + " מתוך 32 ביטים. " +
-        "טווח הרשת: <code dir='ltr'>" + formatIpv4(network) + " – " + formatIpv4(broadcast) + "</code>. ";
-      if(prefix <= 30){
-        var usable = Math.pow(2, 32 - prefix) - 2;
-        extra += "כתובות למכשירים: " + usable.toLocaleString("he-IL") + ".</p>";
-        if(ipNum === network) extra += "<p><strong>שימו לב:</strong> זו כתובת הרשת עצמה — לא נותנים אותה למכשיר.</p>";
-        else if(ipNum === broadcast) extra += "<p><strong>שימו לב:</strong> זו כתובת ה־Broadcast של הרשת — לא נותנים אותה למכשיר בודד.</p>";
-      } else if(prefix === 31){
-        extra += "בחיבור נקודה־לנקודה כזה שתי הכתובות שמישות לשני הנתבים.</p>";
-      } else {
-        extra += "זו כתובת יחידה של מכשיר אחד.</p>";
-      }
-    }
-    ipOutput.innerHTML = "<p><strong>" + result[0] + "</strong></p><p>" + result[1] + "</p>" + extra;
-    onScroll();
-  }
-  document.getElementById("ip-check").addEventListener("click", checkIp);
-  ipInput.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); checkIp(); } });
 
   // Symptom helper
   var answers = {
