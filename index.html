@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0a1e38">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#061527">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04101f">
 <meta name="description" content="מדריך רשתות מפורט בעברית: NAT, LAN, WAN, DHCP, DNS, VLAN, VPN, כתובות IP, Gateway, Port Forwarding, DMZ, IPv4, IPv6, Routing ופתרון תקלות.">
 <link rel="icon" href="data:,">
 <title>מדריך רשתות — NAT, LAN, WAN, DHCP, DNS, VLAN, VPN</title>
@@ -14,23 +13,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#eef3f9; --surface:#ffffff; --surface-2:#f4f8fc; --ink:#10233c; --muted:#43597a;
-  --line:#c9d8ea; --accent:#0067b9; --accent-strong:#004e8c; --accent-soft:#e1effc;
-  --teal:#007a6e; --teal-soft:#e0f4f0; --amber:#8a5a00; --amber-soft:#fdf0d3;
-  --red:#b3261e; --red-soft:#fdecea; --code-bg:#0d2138; --code-ink:#d9ecff;
-  --hero-bg:#0a1e38; --hero-ink:#ffffff; --hero-muted:#c4dcf5;
-  --shadow:0 10px 30px rgba(16,45,84,.10); --radius:18px;
-  --focus:#ff8f00; --control-line:#6f92b8; --toolbar-h:176px;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#081120; --surface:#101f35; --surface-2:#0c1a2e; --ink:#eaf2fc; --muted:#b3c6de;
-    --line:#2a4465; --accent:#5db3f5; --accent-strong:#9fd2fb; --accent-soft:#14304f;
-    --teal:#4fd1c0; --teal-soft:#0d2f33; --amber:#ffc95c; --amber-soft:#3a2c08;
-    --red:#ff9d97; --red-soft:#3d1714; --code-bg:#050f1e; --code-ink:#d9ecff;
-    --hero-bg:#061527; --shadow:0 10px 30px rgba(0,0,0,.35); --focus:#ffb74d;
-    --control-line:#5b7fa6;
-  }
+  color-scheme:dark;
+  --bg:#050d1a; --surface:#0b1a30; --surface-2:#081426; --ink:#eaf2fc; --muted:#aec6de;
+  --line:#23405f; --accent:#4db2f7; --accent-strong:#9fd2fb; --accent-soft:#123152;
+  --teal:#2fe0a8; --teal-soft:#0a2e28; --amber:#ffc95c; --amber-soft:#3a2c08;
+  --red:#ff9d97; --red-soft:#3d1714; --code-bg:#040c18; --code-ink:#d9ecff;
+  --hero-bg:#04101f; --hero-ink:#ffffff; --hero-muted:#c4dcf5;
+  --shadow:0 10px 30px rgba(0,0,0,.45); --radius:18px;
+  --focus:#ffb74d; --control-line:#5f84ab; --toolbar-h:176px;
 }
 @media(max-width:760px){:root{--toolbar-h:240px}}
 @media(max-width:380px){:root{--toolbar-h:268px}}
@@ -41,13 +31,13 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--toolbar-h) + 12px)}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 body{
-  margin:0;background:var(--bg);color:var(--ink);
+  margin:0;color:var(--ink);
+  background:radial-gradient(1200px 620px at 50% -120px,#0a2142 0%,var(--bg) 62%) fixed,var(--bg);
   font-family:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   font-size:1.0625rem;line-height:1.75;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
-::selection{background:var(--accent);color:#fff}
-@media (prefers-color-scheme:dark){::selection{background:#9fd2fb;color:#04182e}}
+::selection{background:#9fd2fb;color:#04182e}
 a{color:var(--accent-strong);text-underline-offset:.18em}
 a:hover{text-decoration-thickness:.14em}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
@@ -79,7 +69,7 @@ button{cursor:pointer}
 /* ---------- Toolbar ---------- */
 .toolbar{
   position:sticky;top:0;z-index:50;background:var(--surface);
-  border-block-end:1px solid var(--line);box-shadow:0 4px 18px rgba(16,45,84,.08);
+  border-block-end:1px solid var(--line);box-shadow:0 4px 18px rgba(0,0,0,.45);
 }
 .toolbar .wrap{padding-block:.8rem;display:flex;flex-direction:column;gap:.7rem}
 .search-row{display:flex;gap:.6rem;align-items:stretch}
@@ -101,8 +91,7 @@ button{cursor:pointer}
   min-height:44px;padding:.4rem 1.05rem;border-radius:999px;border:2px solid var(--control-line);
   background:var(--surface);font-weight:700;font-size:.98rem;
 }
-.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-@media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{color:#04182e}}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#04182e}
 .results-line{margin:0;color:var(--muted);font-size:.95rem;font-weight:600}
 @media(min-width:1080px){
   :root{--toolbar-h:118px}
@@ -242,9 +231,8 @@ tbody th{background:var(--surface-2)}
 .tool input{direction:ltr;text-align:left;font-family:"IBM Plex Mono",Consolas,monospace}
 .tool .go{
   margin-block-start:.7rem;min-height:48px;width:100%;border:none;border-radius:12px;
-  background:var(--accent);color:#fff;font-weight:800;font-size:1.05rem;padding:.6rem 1rem;
+  background:var(--teal);color:#03241b;font-weight:800;font-size:1.05rem;padding:.6rem 1rem;
 }
-@media (prefers-color-scheme:dark){.tool .go{color:#04182e}}
 .tool-output{margin-block-start:.9rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;display:none}
 .tool-output.show{display:block}
 .tool-output p{margin:.3rem 0}
@@ -257,9 +245,8 @@ tbody th{background:var(--surface-2)}
 .empty-state h2{margin:0 0 .5rem}
 .empty-state button{
   min-height:48px;padding:.55rem 1.4rem;border-radius:12px;border:none;
-  background:var(--accent);color:#fff;font-weight:800;margin-block-start:.8rem;
+  background:var(--accent);color:#04182e;font-weight:800;margin-block-start:.8rem;
 }
-@media (prefers-color-scheme:dark){.empty-state button{color:#04182e}}
 
 footer{border-block-start:1px solid var(--line);background:var(--surface)}
 footer .wrap{padding-block:2rem 2.6rem}
